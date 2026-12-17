@@ -120,7 +120,7 @@ const PLAN=[['Bước 0: project',5],['Câu 1: CSDL',15],['Câu 2: lớp kết n
 $('timePlan').innerHTML=PLAN.map(([t,m])=>`<div class="tp"><span>${t}</span><div class="bar"><i style="width:${m/20*100}%"></i></div><span>${m} phút</span></div>`).join('');
 
 /* ---------- Kiểm tra trước khi nộp ---------- */
-const CHECKS=['Project đúng tên HOVATEN_MSV, nằm trong thư mục bài làm','Build không lỗi (Ctrl+Shift+B báo 1 succeeded)','F5 chạy lên: cột trái hiện đủ danh mục','Bấm từng danh mục ra đúng sản phẩm, hình hiện được','Giá màu đỏ có VNĐ, có nút Xem chi tiết, 4 sản phẩm một hàng','Label thống kê câu 5 hiện ra số','Hình lấy từ máy, nằm trong thư mục img của project','Đã lưu tất cả (Ctrl+Shift+S) rồi mới nộp theo hướng dẫn của giám thị'];
+const CHECKS=['Project đúng tên HOVATEN_MSV, nằm trong thư mục bài làm','Build không lỗi (Ctrl+Shift+B báo 1 succeeded)','F5 chạy lên: cột trái hiện đủ danh mục','Bấm từng danh mục ra đúng sản phẩm, hình hiện được','Giá màu đỏ có VNĐ, có nút Xem chi tiết, 4 sản phẩm một hàng','Label thống kê câu 5 hiện ra số','Hình cắt từ đề bằng Snipping Tool (không tải trên mạng), nằm trong thư mục img của project','Chuỗi kết nối dùng |DataDirectory| để chép sang máy khác vẫn chạy','Đã lưu tất cả (Ctrl+Shift+S) rồi mới nộp theo hướng dẫn của giám thị'];
 let ck=load('is385.checks',{});
 $('submitChecks').innerHTML=CHECKS.map((t,i)=>`<label class="check"><input type="checkbox" data-ck="${i}"${ck[i]?' checked':''}><span>${t}</span></label>`).join('');
 $('submitChecks').addEventListener('change',e=>{const i=e.target.dataset.ck;if(e.target.checked)ck[i]=1;else delete ck[i];save('is385.checks',ck)});
@@ -162,7 +162,7 @@ const TIPS=[
 ['tip','Làm câu 2 trước, câu 3–5 dùng lại','Có lớp xuly rồi thì chỗ nào cần dữ liệu cũng chỉ còn 1 dòng: kn.GetData("select ...").'],
 ['tip','Một New Query cho cả câu 1','Dán code tạo bảng cha, bảng con và INSERT vào cùng một New Query, Execute một lần. Nhanh hơn nhiều so với gõ từng ô.'],
 ['tip','Dán đè cả file','Ctrl+A rồi Ctrl+V cả file thay vì sửa từng dòng. Chỉ cần dòng đầu file (Inherits) và namespace đúng tên project là chạy.'],
-['tip','Một hình cho tất cả','Chụp bằng Win+Shift+S, lưu hinh1.png vào thư mục img, mọi sản phẩm dùng chung. Không tải hình trên mạng.'],
+['tip','Một hình cho tất cả','Cắt 1 hình sản phẩm có sẵn trong đề bằng Snipping Tool (Win+Shift+S), lưu hinh1.png vào thư mục img, mọi sản phẩm dùng chung. Không lên mạng tải hình: bị cho 0 điểm.'],
 ['info','Đặt trang khởi động một lần','Chuột phải trang sản phẩm › Set As Start Page. Sau mỗi câu nhấn F5 chạy thử để bắt lỗi sớm.'],
 ['info','Ctrl+F5 nhanh hơn F5','Ctrl+F5 chạy không cần debug. Sửa file .aspx thì chỉ cần tải lại trang trên trình duyệt; sửa file .cs thì Ctrl+Shift+B rồi tải lại trang.'],
 ['info','Ctrl+. khi bị gạch đỏ','Đặt con trỏ vào chữ bị gạch đỏ (ví dụ DataTable), nhấn Ctrl+. rồi chọn using System.Data; là hết lỗi.'],

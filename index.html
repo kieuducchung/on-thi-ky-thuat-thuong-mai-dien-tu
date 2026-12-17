@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Kỹ thuật Thương mại điện tử (IS385)</title>
+<meta name="description" content="Ôn thi IS385: 49 câu trắc nghiệm có giải thích, thi thử bấm giờ, hướng dẫn thực hành ASP.NET Web Forms trên Visual Studio 2017 từng thao tác, 8 đề luyện kèm lời giải.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('is385.theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#171b34;--mut:#5f6684;--line:#e4e8f2;--line2:#d3d9e8;--pri:#5b3fd9;--pri-soft:#efebfd;--pri-txt:#4a2fc4;--blue:#2f6bff;--ok:#0b7144;--ok-soft:#e6f5ed;--bad:#cf3434;--bad-soft:#fdeceb;--warn:#9a6200;--warn-soft:#fff4dc;--code:#1c1e2f;--code-ink:#e6e8f6;--code-head:#272a40;--sh:0 1px 2px rgba(23,27,52,.05),0 12px 32px -20px rgba(23,27,52,.28);--mono:"JetBrains Mono",Consolas,monospace;color-scheme:light}
+[data-theme=dark]{--bg:#0e1120;--card:#161a2c;--ink:#e9ebf7;--mut:#9ca3c3;--line:#262b44;--line2:#353b5c;--pri:#7a62f0;--pri-soft:#231d47;--pri-txt:#bdaeff;--ok:#3fcf8e;--ok-soft:#0f2e20;--bad:#ff6f6f;--bad-soft:#3a1719;--warn:#f2b84b;--warn-soft:#33290f;--code:#0a0c17;--code-head:#1a1d31;--sh:0 1px 2px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.62 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.015em;margin:0}
+a{color:var(--pri-txt)}
+code{font-family:var(--mono);font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 5px;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line2);background:var(--card);padding:8px 14px;min-height:40px;font-weight:500;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--pri)}
+button[disabled]{cursor:default;opacity:.55}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+button.pri:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+input,select{min-height:40px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:15px}
+.hide{display:none!important}
+.muted{color:var(--mut)}.small{font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lbl{font-size:13.5px;color:var(--mut);font-weight:500;margin-right:2px}
+.scroll,pre{overflow-x:auto}
+
+/* ---- khung trang ---- */
+.side{position:fixed;inset:0 auto 0 0;width:268px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px 16px;overflow-y:auto;z-index:40}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 16px;text-decoration:none;color:var(--ink)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.brand b{display:block;font-size:15.5px;line-height:1.2}.brand span{font-size:12.5px;color:var(--mut)}
+.nav h6{font-size:12.5px;color:var(--mut);font-weight:600;margin:16px 12px 6px}
+.nav a{display:flex;gap:11px;align-items:center;padding:8px 12px;border-radius:10px;color:var(--mut);font-weight:500;text-decoration:none;font-size:14.5px;margin:1px 0}
+.nav a:hover{background:var(--bg);color:var(--ink)}
+.nav a.on{background:var(--pri-soft);color:var(--pri-txt);font-weight:600}
+.nav svg{width:19px;height:19px;flex:none}
+.side-foot{margin-top:auto;padding:14px 8px 0;border-top:1px solid var(--line)}
+.mini{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
+.shell{margin-left:268px;min-height:100vh}
+.top{position:sticky;top:0;z-index:30;height:60px;display:flex;align-items:center;gap:12px;padding:0 28px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h2{font-size:16px;font-weight:600}
+.top .sp{flex:1}
+.ibtn{width:40px;height:40px;padding:0;display:inline-grid;place-items:center;border-radius:10px}
+.ibtn svg{width:19px;height:19px}
+#menuBtn{display:none}
+main{max-width:1100px;margin:0 auto;padding:28px 28px 90px}
+.scrim{display:none}
+@media(max-width:1000px){
+  .side{transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 60px rgba(0,0,0,.25)}
+  .side.open{transform:none}
+  .scrim.open{display:block;position:fixed;inset:0;background:rgba(10,12,25,.45);z-index:35}
+  .shell{margin-left:0}#menuBtn{display:inline-grid}
+  .top{padding:0 16px}main{padding:20px 16px 80px}
+}
+.view{display:none}.view.on{display:block}
+.vh{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:72ch}
+h3.sec{font-size:18px;margin:34px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--sh)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- tổng quan ---- */
+.hero{border-radius:22px;padding:34px 36px;color:#fff;background:linear-gradient(118deg,#3f22c2 0%,#5b3fd9 45%,#2456e0 100%);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(25px,3.3vw,36px);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.hero p{color:#fff;margin:0 0 22px;max-width:46ch}
+.hero .row a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:11px;font-weight:600;text-decoration:none}
+.hero .w{background:#fff;color:#3b22b8}.hero .g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.hero .w:hover{background:#f1edff}.hero .g:hover{background:rgba(255,255,255,.22)}
+.browser{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 28px 60px -24px rgba(8,6,40,.7)}
+.browser .bb{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#eceff6;color:#5f6684;font:12px var(--mono)}
+.browser .bb i{width:9px;height:9px;border-radius:50%;background:#d0d5e2}
+.browser .bb span{margin-left:8px;background:#fff;border-radius:6px;padding:1px 10px}
+.browser img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:12.5px;color:rgba(255,255,255,.9);margin-top:10px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:26px 22px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 6px}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr)}}
+.stat{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+.stat:hover{border-color:var(--pri)}
+.stat .k{font-size:13.5px;color:var(--mut);font-weight:500}
+.stat .v{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:2px 0 10px}
+.stat .v small{font-size:15px;color:var(--mut);font-weight:600;letter-spacing:0}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--blue));border-radius:99px;transition:width .3s}
+.qlist{display:grid;gap:10px}
+.qi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit}
+.qi:hover{border-color:var(--pri)}
+.qi .n{width:44px;height:44px;border-radius:12px;background:var(--pri-soft);color:var(--pri-txt);display:grid;place-items:center;font-weight:800;font-size:17px}
+.qi b{display:block}.qi>span>span{color:var(--mut);font-size:14px}
+.qi em{font-style:normal;font-weight:700;color:var(--pri-txt);white-space:nowrap}
+.tp{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:12px;align-items:center;margin:8px 0;font-size:14.5px}
+.tp .bar{height:12px}.tp span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.tp{grid-template-columns:110px minmax(0,1fr) 54px}}
+.verify{display:flex;gap:14px;align-items:flex-start}
+.verify svg{flex:none;width:24px;height:24px;color:var(--ok);margin-top:2px}
+
+/* ---- trắc nghiệm ---- */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;min-height:34px;padding:4px 13px;font-size:14px}
+.chip .muted{font-size:12.5px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.on .muted{color:rgba(255,255,255,.75)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:16px;box-shadow:var(--sh)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:13.5px;flex-wrap:wrap}
+.qtext{font-size:clamp(17px,2.2vw,19.5px);font-weight:600;line-height:1.5;margin:10px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);width:100%;font-size:15.5px;line-height:1.5}
+button.opt:hover:not([disabled]){border-color:var(--pri);background:var(--pri-soft)}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;line-height:1}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad b{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}.opt.sel b{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt[disabled]{opacity:1}
+.ex{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.ex.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:16px}
+.grid button{padding:0;min-height:38px;font-size:13.5px;border-radius:9px;font-variant-numeric:tabular-nums}
+.grid .g1{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.grid .g0{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600}
+.grid .ga{background:var(--pri-soft);border-color:var(--pri);color:var(--pri-txt);font-weight:600}
+.grid .cur{outline:2px solid var(--pri);outline-offset:1px}
+.grid .mk{box-shadow:inset 0 -3px 0 var(--warn)}
+.big{font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--pri-txt);line-height:1}
+.timer{font:600 18px/1 var(--mono);background:var(--bg);border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:1px solid}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;background:var(--bg)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.tbl tr:last-child td{border-bottom:0}
+
+/* ---- làm từng bước ---- */
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.setup label{display:grid;gap:5px;font-size:13.5px;color:var(--mut);font-weight:500}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}}
+.stepnav{position:sticky;top:60px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:12px 0;margin:6px 0 0;background:var(--bg);scrollbar-width:thin}
+.stepnav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:999px;font-weight:500;font-size:14px;display:flex;gap:6px;align-items:center}
+.stepnav a:hover{border-color:var(--pri)}
+.stepnav a.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.stepnav a.done::before{content:"✓";font-weight:700}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin:18px 0 26px;box-shadow:var(--sh);scroll-margin-top:128px}
+.step-h{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.step-h h2{font-size:clamp(19px,2.4vw,23px);font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--pri);color:#fff;border-radius:9px;padding:3px 10px;font-size:13.5px;font-weight:700;letter-spacing:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--bg);border:1px solid var(--line);color:var(--mut);font-weight:500}
+.pill.p{background:var(--pri-soft);border-color:transparent;color:var(--pri-txt);font-weight:600}
+.donebtn{min-height:36px;font-size:14px}
+.donebtn.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.goal{margin:16px 0 0;color:var(--mut)}
+.acts{list-style:none;counter-reset:a;padding:0;margin:20px 0 0}
+.acts>li{counter-increment:a;position:relative;padding:0 0 20px 46px}
+.acts>li::before{content:counter(a);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri-txt);font-weight:700;display:grid;place-items:center;font-size:14px}
+.acts>li::after{content:"";position:absolute;left:14.5px;top:34px;bottom:6px;width:1px;background:var(--line)}
+.acts>li:last-child::after{display:none}
+.ui{font-weight:600;background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:0 6px}
+.kbd{font:500 .84em var(--mono);background:var(--card);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 6px;white-space:nowrap}
+figure{margin:12px 0 4px}
+figure.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+figure.shot.md{max-width:640px}figure.shot.sm{max-width:340px}
+figure.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+figure.shot figcaption{font-size:13.5px;color:var(--mut);padding:9px 13px;border-top:1px solid var(--line);background:var(--card)}
+.figs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
+.note{border-radius:12px;padding:12px 15px;margin:14px 0;border:1px solid}
+.note>b:first-child{display:block;margin-bottom:2px}
+.note.tip{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.note.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.note.info{background:var(--pri-soft);border-color:color-mix(in srgb,var(--pri) 25%,transparent)}
+.note.tip>b:first-child{color:var(--ok)}.note.warn>b:first-child{color:var(--warn)}.note.bad>b:first-child{color:var(--bad)}.note.info>b:first-child{color:var(--pri-txt)}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.codehead{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 9px 9px 15px;background:var(--code-head);color:#c9cce2;font-size:13px}
+.codehead .fn{font:600 13px var(--mono);color:#fff}
+.codehead .how{display:block;color:#a3a7c4;font-size:12.5px;margin-top:1px}
+.codehead button{background:var(--pri);border-color:var(--pri);color:#fff;min-height:34px;font-size:13px;padding:4px 14px;flex:none;font-weight:600}
+.codebox pre{margin:0;padding:14px 16px;max-height:460px;overflow:auto;font:13px/1.6 var(--mono);color:var(--code-ink);tab-size:4}
+.codebox code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 15px;font-weight:600;min-height:44px}
+details>div{padding:0 15px 15px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{min-height:0;width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--pri)}
+.check em{margin-left:auto;font-style:normal;color:var(--pri-txt);font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+
+/* ---- bộ đề ---- */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.deck{text-align:left;padding:14px 16px;border-radius:14px;display:block;background:var(--card)}
+.deck b{display:block;font-size:15px}
+.deck small{display:block;color:var(--mut);font-size:13px;margin-top:3px;font-family:var(--mono)}
+.deck.on{background:var(--pri-soft);border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.deck.on b{color:var(--pri-txt)}
+ol.req{padding-left:22px;margin:10px 0 0}ol.req li{margin:7px 0}ol.req em{font-style:normal;color:var(--mut);font-size:13.5px}
+.mock{background:#fff;color:#111;border-radius:12px;padding:10px;font:13.5px/1.4 "Times New Roman",serif;border:1px solid var(--line)}
+.mock .c3{display:flex;gap:6px}
+.mock .c3>div{border:1px solid #ccc;padding:8px}
+.mock .l{width:24%}.mock .m{width:52%}.mock .r{width:24%}
+.mock .l a{display:block;color:#1a0dab;text-decoration:underline;cursor:pointer;margin:3px 0}
+.mock .l a.on{font-weight:700}
+.mock h4{margin:0 0 6px;font-size:13.5px;letter-spacing:0}
+.mock .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;text-align:center}
+.mock .cd{font-size:12px}
+.mock .ph{height:64px;background:linear-gradient(#eef1fa,#d6dcec);border-radius:4px;display:grid;place-items:center;color:#4b5fd0;font:600 11px Inter,sans-serif;margin-bottom:3px}
+.mock .gia{color:red;font-weight:700}
+.mock .bt{font:11px Arial,sans-serif;border:1px solid #999;background:#eee;padding:1px 6px;margin-top:3px;display:inline-block}
+@media(max-width:600px){.mock .c3{flex-direction:column}.mock .l,.mock .m,.mock .r{width:100%}}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+.form input{font-family:var(--mono);font-size:14px}
+
+/* ---- mẹo ---- */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tips .note{margin:0}
+.keys td:first-child{white-space:nowrap}
+.err td:first-child{font-weight:600}
+
+dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog#lb::backdrop{background:rgba(8,10,22,.82)}
+dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.qi{grid-template-columns:40px minmax(0,1fr)}.qi em{grid-column:2}.acts>li{padding-left:40px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+</svg>
+
+<aside class="side" id="side" aria-label="Mục lục">
+  <a class="brand" href="#tong-quan"><span class="logo">IS</span><span><b>Ôn thi IS385</b><span>Kỹ thuật Thương mại điện tử</span></span></a>
+  <nav class="nav">
+    <a href="#tong-quan"><svg><use href="#i-home"/></svg>Tổng quan</a>
+    <h6>Trắc nghiệm 49 câu</h6>
+    <a href="#hoc"><svg><use href="#i-book"/></svg>Học từng câu</a>
+    <a href="#thi"><svg><use href="#i-clock"/></svg>Thi thử trắc nghiệm</a>
+    <h6>Thực hành Visual Studio</h6>
+    <a href="#tung-buoc"><svg><use href="#i-steps"/></svg>Làm từng bước</a>
+    <a href="#bo-de"><svg><use href="#i-code"/></svg>8 đề và lời giải</a>
+    <a href="#phong-thi"><svg><use href="#i-flag"/></svg>Thi thử 90 phút</a>
+    <a href="#meo"><svg><use href="#i-bulb"/></svg>Mẹo, phím tắt, sửa lỗi</a>
+  </nav>
+  <div class="side-foot">
+    <div class="mini"><span>Trắc nghiệm đã thuộc</span><b id="sideQ">0/49</b></div>
+    <div class="bar"><i id="sideQBar" style="width:0"></i></div>
+    <div class="mini" style="margin-top:12px"><span>Bước thực hành đã xong</span><b id="sideS">0/7</b></div>
+    <div class="bar"><i id="sideSBar" style="width:0"></i></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+<header class="top">
+  <button class="ibtn" id="menuBtn" aria-label="Mở mục lục"><svg><use href="#i-menu"/></svg></button>
+  <h2 id="topTitle">Tổng quan</h2>
+  <span class="sp"></span>
+  <button class="ibtn" id="themeBtn" aria-label="Đổi giao diện sáng/tối"><svg><use href="#i-moon"/></svg></button>
+</header>
+
+<main>
+
+<!-- ================= TỔNG QUAN ================= -->
+<section class="view" id="v-tong-quan">
+  <div class="hero">
+    <div>
+      <h1>Ôn thi Kỹ thuật Thương mại điện tử</h1>
+      <p>49 câu trắc nghiệm có giải thích. Phần thực hành hướng dẫn từng thao tác trên Visual Studio 2017, có ảnh chụp từng bước và code bấm là chép. Làm theo là ra trang web như hình bên.</p>
+      <div class="row"><a class="w" href="#tung-buoc">Bắt đầu làm thực hành</a><a class="g" href="#hoc">Học trắc nghiệm</a></div>
+    </div>
+    <figure style="margin:0">
+      <div class="browser"><div class="bb"><i></i><i></i><i></i><span>localhost/SanPham.aspx</span></div><img src="img/kq/thethao.jpg" alt="Trang web của đề 1 khi chạy: cột trái danh mục đồ thể thao, giữa 4 sản phẩm mỗi hàng có hình, tên, giá đỏ, nút Xem chi tiết, cột phải số lượt truy cập và tổng số mặt hàng" width="800" height="363"></div>
+      <figcaption>Kết quả chạy thật của đề 1 sau khi làm đủ 5 câu.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stats">
+    <a class="card stat" href="#hoc"><div class="k">Trắc nghiệm đã thuộc</div><div class="v" id="dQ">0<small>/49</small></div><div class="bar"><i id="dQBar" style="width:0"></i></div></a>
+    <a class="card stat" href="#thi"><div class="k">Điểm thi thử trắc nghiệm</div><div class="v" id="dX">–</div><div class="small muted" id="dXSub">Chưa thi lần nào</div></a>
+    <a class="card stat" href="#tung-buoc"><div class="k">Bước thực hành đã xong</div><div class="v" id="dS">0<small>/7</small></div><div class="bar"><i id="dSBar" style="width:0"></i></div></a>
+  </div>
+
+  <h3 class="sec">Đề thực hành luôn có 5 câu này</h3>
+  <p class="lead">Mọi đề chỉ đổi chủ đề (đồ thể thao, hoa, căn hộ, điện thoại…) và tên bảng. Thuộc cách làm của một đề là làm được mọi đề. Bấm vào từng câu để xem cách làm.</p>
+  <div class="qlist">
+    <a class="card qi" href="#tung-buoc" data-step="b1"><span class="n">1</span><span><b>Tạo CSDL 2 bảng, khóa ngoại, nhập dữ liệu</b><span>Bảng cha (danh mục) và bảng con (sản phẩm). Bảng cha nhập đúng các mục trong hình của đề.</span></span><em>1.5 điểm</em></a>
+    <a class="card qi" href="#tung-buoc" data-step="b2"><span class="n">2</span><span><b>Lớp kết nối dùng chung xuly</b><span>3 hàm: mở kết nối, đóng kết nối, lấy dữ liệu. Mỗi hàm 0.5 điểm.</span></span><em>1.5 điểm</em></a>
+    <a class="card qi" href="#tung-buoc" data-step="b3"><span class="n">3</span><span><b>MasterPage 3 cột, cột trái hiện danh mục</b><span>Chạy lên thấy đủ danh mục lấy từ CSDL là được điểm.</span></span><em>1.5 điểm</em></a>
+    <a class="card qi" href="#tung-buoc" data-step="b4"><span class="n">4</span><span><b>Trang sản phẩm lọc theo danh mục</b><span>4 sản phẩm một hàng: hình, tên, giá đỏ, nút Xem chi tiết. Bấm danh mục thì lọc đúng.</span></span><em>1.5 điểm</em></a>
+    <a class="card qi" href="#tung-buoc" data-step="b5"><span class="n">5</span><span><b>Thống kê</b><span>Một Label (0.5 điểm) và code: đếm lượt truy cập bằng Session/Application, hoặc đếm, tính tổng từ CSDL.</span></span><em>1.5 điểm</em></a>
+  </div>
+
+  <div class="cols" style="margin-top:18px">
+    <div class="card">
+      <h3 style="font-size:17px;margin-bottom:6px">Chia 90 phút</h3>
+      <p class="small muted" style="margin:0 0 8px">Còn dư khoảng 10 phút để kiểm tra lại.</p>
+      <div id="timePlan"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:17px;margin-bottom:6px">Lộ trình cho người mất gốc</h3>
+      <ol class="req" style="margin-top:4px">
+        <li><b>Buổi 1:</b> mở <a href="#tung-buoc">Làm từng bước</a>, làm Bước 0 đến Câu 2 trên máy. Build không lỗi là đạt.</li>
+        <li><b>Buổi 2:</b> làm Câu 3 đến Câu 5, chạy lên bấm danh mục ra đúng sản phẩm.</li>
+        <li><b>Buổi 3:</b> xóa project, làm lại đề 1 từ đầu, chỉ nhìn code khi bí.</li>
+        <li><b>Buổi 4–5:</b> <a href="#phong-thi">Thi thử 90 phút</a> với 2–3 đề khác. Mục tiêu xong dưới 60 phút.</li>
+        <li><b>Trước ngày thi:</b> đọc <a href="#meo">Mẹo và sửa lỗi</a>, thi thử trắc nghiệm 49 câu.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card verify" style="margin-top:18px">
+    <svg><use href="#i-check"/></svg>
+    <div><b>Đã kiểm chứng trên máy thật</b><p class="muted" style="margin:4px 0 0">Code của cả 8 đề được tạo thành project, build bằng Visual Studio 2017 (MSBuild 15.9) và chạy trên IIS Express: cột trái đủ danh mục, bấm danh mục lọc đúng, giá đỏ có VNĐ, thống kê ra đúng số. Ảnh kết quả từng đề nằm ở trang <a href="#bo-de">8 đề và lời giải</a>.</p></div>
+  </div>
+</section>
+
+<!-- ================= TRẮC NGHIỆM: HỌC ================= -->
+<section class="view" id="v-hoc">
+  <h1 class="vh">Học từng câu</h1>
+  <p class="lead">Chọn đáp án để biết đúng sai ngay, hoặc bật "Hiện sẵn đáp án" để đọc lướt. Tiến độ lưu trên trình duyệt của máy này.</p>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <div style="flex:1;min-width:220px"><div class="mini" style="margin:0 0 6px"><span>Đã thuộc</span><b id="sProg">0/49</b></div><div class="bar"><i id="sBar" style="width:0"></i></div></div>
+      <div class="chips" role="group" aria-label="Cách học">
+        <button class="chip" data-smode="pick">Tự chọn rồi báo đúng/sai</button>
+        <button class="chip" data-smode="show">Hiện sẵn đáp án</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px"><span class="lbl">Chủ đề</span><div class="chips" id="sTopics"></div></div>
+    <div class="row" style="margin-top:8px"><span class="lbl">Lọc</span><div class="chips" id="sFilters"></div></div>
+  </div>
+  <div id="sCard"></div>
+  <div class="grid" id="sGrid" aria-label="Danh sách câu"></div>
+  <div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Đã đúng</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Làm sai</span><span><i style="box-shadow:inset 0 -3px 0 var(--warn);border-color:var(--line2)"></i>Đã đánh dấu</span></div>
+  <p class="small muted">Phím tắt: <span class="kbd">A</span>–<span class="kbd">D</span> hoặc <span class="kbd">1</span>–<span class="kbd">4</span> để chọn, <span class="kbd">←</span> <span class="kbd">→</span> để chuyển câu.</p>
+</section>
+
+<!-- ================= TRẮC NGHIỆM: THI THỬ ================= -->
+<section class="view" id="v-thi">
+  <div id="xSetup">
+    <h1 class="vh">Thi thử trắc nghiệm</h1>
+    <p class="lead">Câu hỏi và thứ tự đáp án được xáo trộn mỗi lần thi, 45 giây cho mỗi câu.</p>
+    <div class="panel">
+      <div class="row"><span class="lbl">Số câu</span><div class="chips" id="xN"></div></div>
+      <div class="row" style="margin-top:10px"><span class="lbl">Chế độ</span><div class="chips" id="xMode"></div></div>
+      <p class="muted small" id="xInfo"></p>
+      <div class="row"><button class="pri" id="xStart">Bắt đầu thi</button><button id="xResume" class="hide">Làm tiếp bài đang dở</button></div>
+    </div>
+    <h3 class="sec">Lịch sử điểm</h3>
+    <div id="xHist"></div>
+  </div>
+  <div id="xRun" class="hide">
+    <div class="panel row" style="justify-content:space-between;position:sticky;top:72px;z-index:10">
+      <div><span class="lbl">Đã làm</span> <b id="xDone">0/20</b></div>
+      <span class="timer" id="xTime">00:00</span>
+      <button class="pri" id="xSubmit">Nộp bài</button>
+    </div>
+    <div id="xCard"></div>
+    <div class="grid" id="xGrid"></div>
+  </div>
+  <div id="xRes" class="hide"></div>
+</section>
+
+<!-- ================= THỰC HÀNH: TỪNG BƯỚC ================= -->
+<section class="view" id="v-tung-buoc">
+  <h1 class="vh">Làm từng bước trên Visual Studio 2017</h1>
+  <p class="lead">Làm đúng thứ tự từ trên xuống, giống hệt khi đi thi. Mỗi thao tác có ảnh chụp màn hình thật. Ô code có nút Sao chép: chép xong dán đè vào file là chạy.</p>
+  <div class="panel setup">
+    <label>Tên project của bạn (HOVATEN_MSV)<input id="projName" autocomplete="off" spellcheck="false" placeholder="NguyenVanA_1234"></label>
+    <label>Code đang theo đề<select id="stepDeck"></select></label>
+    <span class="small muted" style="padding-bottom:9px">Đổi tên hoặc đề là code tự đổi theo.</span>
+  </div>
+  <nav class="stepnav" id="stepnav" aria-label="Các bước">
+    <a href="#tung-buoc" data-go="b0">Bước 0 · Project</a><a href="#tung-buoc" data-go="b1">Câu 1 · CSDL</a><a href="#tung-buoc" data-go="b2">Câu 2 · Lớp kết nối</a><a href="#tung-buoc" data-go="b3">Câu 3 · MasterPage</a><a href="#tung-buoc" data-go="b4">Câu 4 · Trang sản phẩm</a><a href="#tung-buoc" data-go="b5">Câu 5 · Thống kê</a><a href="#tung-buoc" data-go="b6">Kiểm tra, nộp bài</a>
+  </nav>
+
+  <article class="step" id="b0">
+    <div class="step-h"><div><h2><span class="badge">Bước 0</span>Tạo project và thư mục hình</h2><div class="pills"><span class="pill">5 phút</span><span class="pill">Sai bước này là phải làm lại cả bài</span></div></div><button class="donebtn" data-done="b0">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: một project ASP.NET Web Forms trống tên <code data-n="proj">NguyenVanA_1234</code>, có thư mục <code>img</code> chứa 1 hình.</p>
+    <ol class="acts">
+      <li>Trước khi mở Visual Studio, các bạn tạo sẵn thư mục bài làm trên ổ đĩa theo đúng cú pháp giám thị dặn, ví dụ <code>D:\<span data-n="proj">NguyenVanA_1234</span></code>. Làm trước để lát nữa chỉ việc chọn.<figure class="shot md"><img src="img/b/folder.jpg" alt="File Explorer: thư mục bài làm vừa tạo" loading="lazy" width="1200" height="465"><figcaption>Thư mục bài làm trên ổ D (ảnh từ video của thầy, thầy đặt tên ONTHIKTHP).</figcaption></figure></li>
+      <li>Mở Visual Studio 2017. Các bạn nhìn góc trên bên trái: bấm chữ <span class="ui">File</span> (số 1), rê chuột xuống <span class="ui">New</span> (số 2), menu con bung ra thì bấm <span class="ui">Project…</span> (số 3). Ai quen phím thì nhấn <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">N</span> cũng được.<figure class="shot md"><img src="img/b/file-new.jpg" alt="Menu File, New, Project được khoanh đỏ theo thứ tự 1, 2, 3" loading="lazy" width="660" height="480"><figcaption>File › New › Project. Làm đúng thứ tự số 1 → 2 → 3.</figcaption></figure></li>
+      <li>Hộp thoại New Project hiện ra. Cột bên trái bấm <span class="ui">Visual C#</span> (số 1), bấm tiếp <span class="ui">Web</span> ngay bên dưới (số 2). Ở giữa các bạn tìm và bấm dòng <span class="ui">ASP.NET Web Application (.NET Framework)</span> (số 3). Nhìn kỹ: phải là <b>Visual C#</b>, đừng bấm nhầm Visual Basic.<figure class="shot"><img src="img/b/new-project.jpg" alt="Hộp thoại New Project: khoanh Visual C#, Web và ASP.NET Web Application (.NET Framework)" loading="lazy" width="1180" height="810"><figcaption>Chọn đúng 3 chỗ khoanh đỏ. Ảnh chụp từ video của thầy.</figcaption></figure></li>
+      <li>Vẫn hộp thoại đó, nhìn xuống dưới. Ô <span class="ui">Name</span> (số 1) các bạn xóa chữ cũ, gõ tên của mình <code data-n="proj">NguyenVanA_1234</code>, ô Solution name tự đổi theo. Bấm nút <span class="ui">Browse…</span> (số 2) để chọn nơi lưu.<figure class="shot"><img src="img/b/name-location.jpg" alt="Phần dưới hộp thoại New Project: ô Name, nút Browse và nút OK được đánh số" loading="lazy" width="1180" height="810"><figcaption>Số 1 gõ tên, số 2 chọn thư mục, chọn xong (ảnh dưới) mới bấm OK ở số 4.</figcaption></figure></li>
+      <li>Cửa sổ Project Location mở ra. Các bạn đi tới thư mục vừa tạo ở thao tác 1, bấm một lần vào nó rồi bấm <span class="ui">Select Folder</span> (số 3). Quay về New Project, kiểm tra ô Location đã đúng thì bấm <span class="ui">OK</span> (số 4).<figure class="shot"><img src="img/b/select-folder.jpg" alt="Cửa sổ Project Location: khoanh thư mục cần chọn và nút Select Folder" loading="lazy" width="1200" height="639"><figcaption>Chọn thư mục bài làm rồi bấm Select Folder.</figcaption></figure></li>
+      <li>Hộp thoại thứ hai hiện ra, đây là chỗ hay sai nhất lớp mình. Bấm ô <span class="ui">Empty</span> (số 1). Nhìn xuống dòng "Add folders and core references for", tích vào ô <span class="ui">Web Forms</span> (số 2). Không tích MVC, Web API. Bấm <span class="ui">OK</span> (số 3) rồi đợi 10–20 giây cho VS tạo project.<figure class="shot md"><img src="img/b/empty-webforms.jpg" alt="Hộp thoại New ASP.NET Web Application: khoanh Empty, ô Web Forms và nút OK" loading="lazy" width="747" height="488"><figcaption>Empty → tích Web Forms → OK. Chụp trên VS 2017 của máy thật.</figcaption></figure></li>
+      <li>Tạo xong, khung <span class="ui">Solution Explorer</span> nằm bên phải màn hình. Ai lỡ tắt mất thì bấm menu <span class="ui">View</span> (số 1) › <span class="ui">Solution Explorer</span> (số 2). Số 3 là <span class="ui">Server Explorer</span>, lát nữa câu 1 sẽ dùng.<figure class="shot md"><img src="img/b/view-menu.jpg" alt="Menu View: khoanh Solution Explorer và Server Explorer" loading="lazy" width="940" height="720"><figcaption>Menu View: mở lại Solution Explorer (2) hoặc Server Explorer (3).</figcaption></figure></li>
+      <li>Tạo thư mục hình. Các bạn <b>chuột phải</b> vào tên project (dòng in đậm, số 1), rê xuống <span class="ui">Add</span> (số 2), bấm <span class="ui">New Folder</span> (số 3). Thư mục mới hiện ra đang ở chế độ đổi tên: gõ <code>img</code> rồi nhấn <span class="kbd">Enter</span>.<figure class="shot"><img src="img/b/new-folder.jpg" alt="Menu chuột phải trên project: Add, New Folder" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Folder (ảnh từ video của thầy).</figcaption></figure><p class="small muted" style="margin:10px 0 0">Chuột phải không ăn? Cách 2: bấm chọn tên project (1), mở menu <span class="ui">Project</span> (2) › <span class="ui">New Folder</span> (3).</p><figure class="shot md"><img src="img/b/project-menu-folder.jpg" alt="Menu Project, New Folder" loading="lazy" width="940" height="500"><figcaption>Cách 2: menu Project › New Folder.</figcaption></figure></li>
+      <li>Giờ lấy 1 tấm hình. Nhấn <span class="kbd">Win</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span>, thanh chụp màn hình hiện ra ở giữa phía trên (khoanh đỏ). Kéo chuột chọn một vùng bất kỳ, ví dụ một cái áo trên mạng.<figure class="shot md"><img src="img/b/snip.jpg" alt="Thanh công cụ Snipping Tool ở đầu màn hình" loading="lazy" width="800" height="330"><figcaption>Thanh chụp màn hình của Windows.</figcaption></figure></li>
+      <li>Bấm vào thông báo ảnh vừa chụp ở góc phải dưới, cửa sổ Snipping Tool mở ra, nhấn <span class="kbd">Ctrl</span>+<span class="kbd">S</span> để lưu. Đi tới thư mục project › thư mục <code>img</code>. Ô <span class="ui">File name</span> (số 1) gõ <code>hinh1</code>, ô <span class="ui">Save as type</span> (số 2) để PNG, bấm <span class="ui">Save</span> (số 3).<figure class="shot md"><img src="img/b/save-as.jpg" alt="Hộp thoại Save As: ô File name, Save as type, nút Save" loading="lazy" width="960" height="600"><figcaption>Lưu thành hinh1.png trong thư mục img của project.</figcaption></figure></li>
+      <li>Quay về Visual Studio. Bấm chọn thư mục <code>img</code> trong Solution Explorer, rồi mở menu <span class="ui">Project</span> (số 1) › <span class="ui">Add Existing Item…</span> (số 2). Cách khác: chuột phải <code>img</code> › Add › Existing Item.<figure class="shot md"><img src="img/b/project-menu-existing.jpg" alt="Menu Project, Add Existing Item" loading="lazy" width="940" height="500"><figcaption>Project › Add Existing Item (Shift+Alt+A).</figcaption></figure></li>
+      <li>Hộp thoại mở ra. Nếu chưa đứng trong <code>img</code> thì bấm đúp thư mục <code>img</code> (số 1). Thấy <code>hinh1.png</code> thì bấm vào nó (số 2) rồi bấm <span class="ui">Add</span> (số 3).<div class="figs"><figure class="shot"><img src="img/b/existing-dialog.jpg" alt="Hộp thoại Add Existing Item, khoanh thư mục img" loading="lazy" width="725" height="450"><figcaption>Bấm đúp vào img.</figcaption></figure><figure class="shot"><img src="img/b/existing-pick.jpg" alt="Chọn hinh1.png rồi bấm Add" loading="lazy" width="725" height="450"><figcaption>Chọn hinh1.png → Add.</figcaption></figure></div></li>
+      <li>Kiểm tra: trong Solution Explorer, bấm mũi tên cạnh <code>img</code> thấy <code>hinh1.png</code> nằm bên trong là xong bước 0.<figure class="shot sm"><img src="img/b/img-done.jpg" alt="Solution Explorer: thư mục img chứa hinh1.png" loading="lazy" width="332" height="400"><figcaption>img › hinh1.png đã nằm trong project.</figcaption></figure></li>
+    </ol>
+    <div class="note bad"><b>Mất điểm oan</b>Chọn nhầm Visual Basic, chọn ASP.NET Core, quên tích Web Forms hoặc không Browse vào thư mục bài làm. Kiểm tra kỹ trước khi bấm OK, phát hiện muộn là phải làm lại từ đầu.</div>
+    <div class="note tip"><b>Mẹo</b>Chỉ cần <b>1 hình</b> cho mọi sản phẩm, mọi dòng dữ liệu đều ghi <code>hinh1.png</code>. Không tải hình trên mạng. Gõ tên project của bạn vào ô ở đầu trang này để mọi đoạn code bên dưới tự đổi theo.</div>
+  </article>
+
+  <article class="step" id="b1">
+    <div class="step-h"><div><h2><span class="badge">Câu 1</span>Tạo CSDL, khóa ngoại, nhập dữ liệu</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">15 phút</span></div></div><button class="donebtn" data-done="b1">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code>Database1.mdf</code> trong App_Data, 2 bảng <code data-n="P.t">DANHMUC</code> và <code data-n="C.t">MATHANG</code> nối bằng khóa ngoại, mỗi bảng có dữ liệu.</p>
+    <ol class="acts">
+      <li>Bắt đầu câu 1. Các bạn chuột phải tên project (số 1) › <span class="ui">Add</span> (số 2) › <span class="ui">New Item…</span> (số 3). Phím tắt: <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">A</span>.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>Hộp thoại Add New Item. Mẹo của thầy: khỏi tìm trong cây bên trái, gõ <code>sql</code> vào ô tìm kiếm góc phải (số 1). Bấm <span class="ui">SQL Server Database</span> (số 2). Ô Name (số 3) gõ <code>Database1.mdf</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-db.jpg" alt="Add New Item: tìm sql, chọn SQL Server Database, ô Name, nút Add" loading="lazy" width="1180" height="810"><figcaption>Gõ sql → SQL Server Database → đặt tên → Add.</figcaption></figure></li>
+      <li>VS hỏi có muốn để file vào thư mục App_Data không: bấm <span class="ui">Yes</span> (số 5). File <code>Database1.mdf</code> sẽ nằm trong App_Data.<figure class="shot md"><img src="img/b/db-yes.jpg" alt="Hộp thoại hỏi đặt file mdf vào App_Data, khoanh nút Yes" loading="lazy" width="560" height="250"><figcaption>Luôn bấm Yes.</figcaption></figure></li>
+      <li>Mở thư mục App_Data, <b>bấm đúp</b> vào <code>Database1.mdf</code> (số 1). Khung <span class="ui">Server Explorer</span> hiện ra bên trái (khung khoanh đỏ), trong đó có Database1.mdf với các thư mục Tables, Views…<figure class="shot"><img src="img/b/server-explorer-open.jpg" alt="Bấm đúp Database1.mdf, khung Server Explorer mở bên trái" loading="lazy" width="935" height="780"><figcaption>Bấm đúp mdf → Server Explorer mở bên trái. Chụp trên máy thật.</figcaption></figure></li>
+      <li>Trong Server Explorer bấm mũi tên mở <code>Database1.mdf</code>. <b>Chuột phải</b> vào <span class="ui">Tables</span> (hoặc tên một bảng có sẵn, số 1) › <span class="ui">Add New Table</span> (số 2).<figure class="shot md"><img src="img/b/add-new-table.jpg" alt="Menu chuột phải trong Server Explorer, khoanh Add New Table" loading="lazy" width="700" height="520"><figcaption>Chuột phải › Add New Table (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>Khung thiết kế bảng mở ra. Nửa dưới là khung <span class="ui">T-SQL</span> (số 1): bấm vào đó, <span class="kbd">Ctrl</span>+<span class="kbd">A</span> để chọn hết, dán đè đoạn code bảng cha dưới đây. Sau đó bấm nút <span class="ui">Update</span> ở góc trên bên trái (số 2).<figure class="shot"><img src="img/b/tsql.jpg" alt="Khung thiết kế bảng: khung T-SQL ở dưới và nút Update ở trên" loading="lazy" width="1200" height="797"><figcaption>Dán code vào khung T-SQL (1) rồi bấm Update (2).</figcaption></figure><div data-code="sqlP"></div></li>
+      <li>Hộp thoại Preview Database Updates hiện ra: bấm <span class="ui">Update Database</span> (số 3). Khung Data Tools Operations phía dưới báo <i>Update completed</i> là bảng đã được tạo.<figure class="shot"><img src="img/b/update-db.jpg" alt="Hộp thoại Preview Database Updates, khoanh nút Update Database và dòng khóa ngoại" loading="lazy" width="1200" height="797"><figcaption>Update Database. Dòng khoanh đỏ ở dưới chính là khóa ngoại của bảng con.</figcaption></figure></li>
+      <li>Làm lại 3 thao tác vừa rồi (Add New Table › dán › Update › Update Database) với code bảng con. Dòng <code>CONSTRAINT … FOREIGN KEY … REFERENCES</code> là khóa ngoại, chấm điểm nhìn dòng này.<div data-code="sqlC"></div><figure class="shot"><img src="img/khoa-ngoai.jpg" alt="Khung T-SQL có dòng CONSTRAINT FOREIGN KEY" loading="lazy" width="1280" height="682"><figcaption>Khung T-SQL của bảng con sau khi dán, có dòng khóa ngoại (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>Trong Server Explorer bấm nút <span class="ui">Refresh</span> (mũi tên vòng tròn, số 1). Mở <span class="ui">Tables</span> (số 2) thấy đủ 2 bảng và các cột là đúng.<figure class="shot md"><img src="img/b/se-refresh.jpg" alt="Server Explorer: nút Refresh và 2 bảng với các cột" loading="lazy" width="600" height="500"><figcaption>Refresh rồi kiểm tra đủ 2 bảng. Chụp trên máy thật.</figcaption></figure></li>
+      <li>Nhập dữ liệu nhanh: <b>chuột phải</b> <code>Database1.mdf</code> (số 1) › <span class="ui">New Query</span> (số 2).<figure class="shot md"><img src="img/b/new-query.jpg" alt="Chuột phải Database1.mdf, khoanh New Query" loading="lazy" width="700" height="520"><figcaption>Chuột phải mdf › New Query (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>Cửa sổ truy vấn mở ra. Dán đoạn INSERT dưới đây vào khung soạn thảo (số 1), bấm nút ▶ <span class="ui">Execute</span> (số 2) hoặc <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">E</span>. Khung kết quả báo "rows affected" là dữ liệu đã vào.<figure class="shot md"><img src="img/b/execute.jpg" alt="Cửa sổ SQLQuery: khung soạn thảo và nút Execute" loading="lazy" width="600" height="320"><figcaption>Dán code (1) → Execute (2).</figcaption></figure><div data-code="ins"></div></li>
+      <li>Kiểm tra: chuột phải từng bảng (số 1) › <span class="ui">Show Table Data</span> (số 2). Bảng dữ liệu mở ra giống ảnh thứ hai. Cũng có thể gõ tay thẳng vào lưới này, nhập bảng cha trước rồi mới tới bảng con.<div class="figs"><figure class="shot"><img src="img/b/show-data.jpg" alt="Menu chuột phải, khoanh Show Table Data" loading="lazy" width="700" height="520"><figcaption>Chuột phải bảng › Show Table Data.</figcaption></figure><figure class="shot"><img src="img/b/table-data.jpg" alt="Lưới dữ liệu bảng danh mục" loading="lazy" width="700" height="300"><figcaption>Dữ liệu bảng cha.</figcaption></figure></div></li>
+    </ol>
+    <div class="note tip"><b>Cách nhanh nhất</b>Mở <span class="ui">New Query</span> một lần, dán lần lượt code bảng cha, bảng con và đoạn INSERT rồi Execute một lần là xong cả câu 1. Khung thiết kế bảng báo lỗi hoặc treo thì dùng cách này.</div>
+    <div class="note warn"><b>Tiếng Việt có dấu</b>Cột chữ dùng <code>NVARCHAR</code>, khi INSERT phải có chữ <code>N</code> trước chuỗi: <code>N'Áo thể thao'</code>. Thiếu chữ N thì dấu biến thành dấu hỏi.</div>
+    <div class="note info"><b>Nhập đúng như hình của đề</b>Các mục trong hình mẫu của đề (Áo thể thao, Quần thể thao…) chính là dữ liệu bảng cha. Nhập y như vậy để chạy lên giống đề.</div>
+  </article>
+
+  <article class="step" id="b2">
+    <div class="step-h"><div><h2><span class="badge">Câu 2</span>Lớp kết nối dùng chung xuly</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">10 phút</span></div></div><button class="donebtn" data-done="b2">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code>xuly.cs</code> có đúng 3 hàm <code>connect()</code>, <code>close_connect()</code>, <code>GetData()</code>, build không lỗi.</p>
+    <ol class="acts">
+      <li>Sang câu 2. Bấm chọn tên project trong Solution Explorer (số 1), mở menu <span class="ui">Project</span> (số 2) › <span class="ui">Add Class…</span> (số 3). Hoặc nhấn <span class="kbd">Shift</span>+<span class="kbd">Alt</span>+<span class="kbd">C</span>, hoặc chuột phải project › Add › Class.<figure class="shot md"><img src="img/b/project-menu-class.jpg" alt="Menu Project, Add Class" loading="lazy" width="940" height="500"><figcaption>Project › Add Class. Chụp trên máy thật.</figcaption></figure></li>
+      <li>Hộp thoại mở sẵn mục <span class="ui">Class</span> (số 1). Ô <span class="ui">Name</span> (số 2) xóa chữ <code>Class1.cs</code>, gõ <code>xuly.cs</code>. Bấm <span class="ui">Add</span> (số 3).<figure class="shot md"><img src="img/b/add-class.jpg" alt="Add New Item: Class, ô Name, nút Add" loading="lazy" width="895" height="612"><figcaption>Class → đổi tên xuly.cs → Add.</figcaption></figure></li>
+      <li>File <code>xuly.cs</code> tự mở ra. Bấm chuột vào trong file, <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<div data-code="xuly"></div><figure class="shot"><img src="img/lop-xuly.jpg" alt="File xuly.cs với 3 hàm connect, close_connect, GetData" loading="lazy" width="1280" height="682"><figcaption>Lớp xuly của thầy trên lớp: đúng 3 hàm.</figcaption></figure></li>
+      <li>Build thử: mở menu <span class="ui">Build</span> (số 1) › <span class="ui">Build Solution</span> (số 2), hoặc <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>.<figure class="shot md"><img src="img/b/build-menu.jpg" alt="Menu Build, khoanh Build Solution" loading="lazy" width="940" height="360"><figcaption>Build › Build Solution.</figcaption></figure></li>
+      <li>Nhìn khung <span class="ui">Output</span> ở dưới cùng. Dòng cuối ghi <i>Build: 1 succeeded, 0 failed</i> là đạt. Ghi "failed" thì đọc khung Error List, thường do dán thiếu hoặc sai tên.<figure class="shot md"><img src="img/b/build-ok.jpg" alt="Khung Output: Build 1 succeeded, 0 failed" loading="lazy" width="932" height="772"><figcaption>Dòng khoanh đỏ: 1 succeeded, 0 failed.</figcaption></figure></li>
+    </ol>
+    <div class="note info"><b>Hiểu code để trả lời khi thầy hỏi (mỗi hàm 0.5 điểm)</b><code>con</code> giữ kết nối, chuỗi <code>|DataDirectory|\Database1.mdf</code> tự trỏ vào App_Data. <code>connect()</code> tạo SqlConnection và mở. <code>close_connect()</code> đang mở thì đóng. <code>GetData(q)</code> mở kết nối, dùng SqlDataAdapter đổ kết quả câu lệnh <code>q</code> vào DataTable, lỗi thì trả về null, cuối cùng luôn đóng kết nối.</div>
+    <div class="note warn"><b>Chuỗi kết nối</b>Cách thầy làm trên lớp: Server Explorer › chuột phải Database1.mdf › <span class="ui">Properties</span> › copy dòng <span class="ui">Connection String</span> dán vào giữa <code>@"…"</code>. Code ở đây dùng <code>|DataDirectory|</code> nên chép sang máy chấm vẫn chạy. Cả hai cách đều đủ điểm.<figure class="shot" style="margin-top:12px"><img src="img/b/conn-string.jpg" alt="Server Explorer chọn Database1.mdf, khung Properties có dòng Connection String" loading="lazy" width="935" height="780"><figcaption>Bấm Database1.mdf trong Server Explorer (1), khung Properties góc phải dưới có dòng Connection String (2).</figcaption></figure></div>
+    <div class="note bad"><b>Đừng dán code AI dài dòng</b>Thầy chấm theo đúng khuôn 3 hàm này. Code lạ mà không giải thích được thì dễ không có điểm.</div>
+  </article>
+
+  <article class="step" id="b3">
+    <div class="step-h"><div><h2><span class="badge">Câu 3</span>MasterPage 3 cột, cột trái lấy danh mục từ CSDL</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b3">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code><span data-n="master">Site1</span>.Master</code> chia 3 cột (trái 22%, giữa 50%, phải 22%), cột trái là danh sách danh mục bấm được.</p>
+    <ol class="acts">
+      <li>Câu 3. Chuột phải tên project (số 1) › <span class="ui">Add</span> (số 2) › <span class="ui">New Item…</span> (số 3), giống lúc tạo database.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item.</figcaption></figure></li>
+      <li>Ô tìm kiếm gõ <code>mast</code> (số 1). Bấm <span class="ui">Web Forms Master Page</span> (số 2), đừng bấm nhầm dòng "Web Form with Master Page" phía trên. Ô Name (số 3) gõ <code><span data-n="master">Site1</span>.Master</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-master.jpg" alt="Add New Item tìm mast, chọn Web Forms Master Page" loading="lazy" width="1180" height="810"><figcaption>Gõ mast → Web Forms Master Page → đặt tên → Add (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>File .Master mở ra ở chế độ <span class="ui">Source</span> (3 nút Design, Split, Source nằm ở đáy khung soạn thảo). <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<div data-code="master"></div><figure class="shot"><img src="img/vs/master.jpg" alt="Site1.Master ở chế độ Source sau khi dán" loading="lazy" width="932" height="772"><figcaption>Sau khi dán: phần style ở trên, khung 3 cột và DataList1 ở dưới.</figcaption></figure></li>
+      <li>Mở file code đi kèm. Trong Solution Explorer bấm mũi tên ▸ cạnh <code><span data-n="master">Site1</span>.Master</code> (số 1), bấm đúp <code><span data-n="master">Site1</span>.Master.cs</code> (số 2). Cách nhanh: đang ở file .Master nhấn <span class="kbd">F7</span>.<figure class="shot sm"><img src="img/b/open-master-cs.jpg" alt="Solution Explorer: mũi tên cạnh Site1.Master và file Site1.Master.cs" loading="lazy" width="332" height="400"><figcaption>Mở ▸ rồi bấm đúp .Master.cs.</figcaption></figure></li>
+      <li><span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè code dưới đây vào <code>.Master.cs</code>.<div data-code="masterCs"></div><figure class="shot"><img src="img/vs/master-cs.jpg" alt="Site1.Master.cs sau khi dán" loading="lazy" width="932" height="772"><figcaption>Page_Load đổ danh mục (câu 3), sự kiện bấm danh mục (câu 4), thống kê (câu 5).</figcaption></figure></li>
+      <li>Nhấn <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span> để build. MasterPage không chạy riêng được, sang câu 4 tạo trang sản phẩm xong mới chạy.<figure class="shot md"><img src="img/b/build-ok.jpg" alt="Khung Output báo build thành công" loading="lazy" width="932" height="772"><figcaption>Vẫn phải thấy 1 succeeded, 0 failed.</figcaption></figure></li>
+    </ol>
+    <figure class="shot"><img src="img/vs/design.jpg" alt="Chế độ Design của Site1.Master: 3 cột bị xếp chồng dọc, danh mục hiện chữ Databound" loading="lazy" width="932" height="772"><figcaption>Bấm Design thấy 3 cột xếp chồng và chữ "Databound" là <b>bình thường</b>: trình thiết kế của VS 2017 không vẽ được flex. Chạy F5 mới thấy đúng 3 cột.</figcaption></figure>
+    <div class="note info"><b>Code này làm gì</b><code>.container</code> dùng <code>display:flex</code> chia 3 cột. Trong cột trái, <code>DataList1</code> lặp qua từng dòng bảng cha; mỗi dòng là một <code>LinkButton</code> hiện tên danh mục (<code>Eval</code>) và giữ mã danh mục trong <code>CommandArgument</code>. Page_Load gọi <code>kn.GetData("select * from …")</code> rồi <code>DataBind()</code>.</div>
+    <details><summary>Thầy bắt làm bằng kéo thả? Cách làm trong chế độ Design</summary><div>
+      <p>Kéo DataList từ Toolbox vào cột trái › chuột phải DataList › <span class="ui">Edit Template › Item Templates</span> › kéo LinkButton vào ItemTemplate. Chuột phải LinkButton › <span class="ui">Edit DataBindings</span>: Text chọn Custom binding <code>Eval("TenDM")</code>, CommandArgument là <code>Eval("MaDM")</code>.</p>
+      <div class="figs"><figure class="shot"><img src="img/datalist-template.jpg" alt="DataList Tasks, Edit Templates" loading="lazy"><figcaption>Edit Templates của DataList.</figcaption></figure><figure class="shot"><img src="img/commandargument.jpg" alt="Hộp thoại DataBindings của LinkButton, CommandArgument, Custom binding" loading="lazy"><figcaption>Gán CommandArgument bằng Custom binding.</figcaption></figure></div>
+    </div></details>
+    <div class="note bad"><b>Lỗi hay gặp</b>Báo lỗi <code>DataList1_SelectedIndexChanged</code> không tồn tại: do lỡ bấm đúp vào DataList. Xóa thuộc tính <code>OnSelectedIndexChanged="…"</code> trong thẻ DataList là hết.</div>
+  </article>
+
+  <article class="step" id="b4">
+    <div class="step-h"><div><h2><span class="badge">Câu 4</span>Trang sản phẩm lọc theo danh mục</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b4">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: trang <code><span data-n="page">SanPham</span>.aspx</code> dùng MasterPage, hiện 4 sản phẩm một hàng; bấm danh mục bên trái thì chỉ còn sản phẩm của danh mục đó.</p>
+    <ol class="acts">
+      <li>Câu 4. Lại chuột phải tên project › <span class="ui">Add</span> › <span class="ui">New Item…</span>.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item.</figcaption></figure></li>
+      <li>Cây bên trái mở <span class="ui">Web</span> › bấm <span class="ui">Web Forms</span> (số 1). Ở giữa bấm <span class="ui">Web Form with Master Page</span> (số 2), nhớ là <b>with Master Page</b>. Ô Name (số 3) gõ <code><span data-n="page">SanPham</span>.aspx</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-webform.jpg" alt="Add New Item: Web, Web Forms, Web Form with Master Page" loading="lazy" width="1180" height="810"><figcaption>Web Forms → Web Form with Master Page → đặt tên → Add (ảnh từ video của thầy).</figcaption></figure></li>
+      <li>Hộp thoại <span class="ui">Select a Master Page</span> hiện ra: bấm <code><span data-n="master">Site1</span>.Master</code> ở khung bên phải › <span class="ui">OK</span>.<figure class="shot md"><img src="img/vs/chon-master.jpg" alt="Hộp thoại Select a Master Page, chọn Site1.Master" loading="lazy" width="563" height="403"><figcaption>Chọn MasterPage vừa làm ở câu 3.</figcaption></figure></li>
+      <li>Trang mới chỉ có dòng <code>&lt;%@ Page … %&gt;</code> và 2 thẻ <code>asp:Content</code>. <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<figure class="shot"><img src="img/vs/webform-trong.jpg" alt="Trang mới tạo chỉ có dòng Page và 2 thẻ asp:Content" loading="lazy" width="932" height="772"><figcaption>Trang trống vừa tạo, trước khi dán.</figcaption></figure><div data-code="sp"></div><figure class="shot"><img src="img/vs/sanpham.jpg" alt="SanPham.aspx sau khi dán" loading="lazy" width="932" height="772"><figcaption>Sau khi dán. Ảnh chụp bản có trang chi tiết nên nút có thêm CommandArgument và OnClick.</figcaption></figure></li>
+      <li>Nhấn <span class="kbd">F7</span> để mở <code><span data-n="page">SanPham</span>.aspx.cs</code>, <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè.<div data-code="spCs"></div><figure class="shot"><img src="img/vs/sanpham-cs.jpg" alt="SanPham.aspx.cs: Page_Load đọc Context.Items ma" loading="lazy" width="932" height="772"><figcaption>Chưa chọn danh mục thì hiện tất cả, có mã thì lọc theo mã.</figcaption></figure></li>
+      <li>Chạy thử. Bấm vào tab <code><span data-n="page">SanPham</span>.aspx</code> (số 1) để nó là trang đang mở, vào menu <span class="ui">Debug</span> (số 2) › <span class="ui">Start Without Debugging</span> (số 3), hoặc nhấn <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>. Muốn chắc ăn hơn: chuột phải <code><span data-n="page">SanPham</span>.aspx</code> trong Solution Explorer › <span class="ui">Set As Start Page</span>.<figure class="shot md"><img src="img/b/run.jpg" alt="Menu Debug: khoanh tab SanPham.aspx và Start Without Debugging" loading="lazy" width="940" height="620"><figcaption>Đứng ở tab trang sản phẩm → Debug › Start Without Debugging. Chụp trên máy thật.</figcaption></figure></li>
+      <li>Trình duyệt mở trang web. Bấm thử từng danh mục bên trái, sản phẩm phải lọc theo đúng danh mục.<figure class="shot"><img src="img/kq/thethao.jpg" alt="Trang web chạy: danh mục bên trái, 4 sản phẩm mỗi hàng, cột phải thống kê" loading="lazy" width="800" height="364"><figcaption>Kết quả chạy thật: 4 sản phẩm một hàng, giá đỏ có VNĐ.</figcaption></figure></li>
+    </ol>
+    <div class="note info"><b>Mã danh mục đi từ đâu tới đâu</b>Bấm LinkButton › <code>CommandArgument</code> chứa mã › <code>Context.Items["ma"]</code> giữ mã › <code>Server.Transfer("<span data-n="page">SanPham</span>.aspx")</code> › trang sản phẩm đọc <code>Context.Items["ma"]</code> và chạy <code>select … where</code>. Tên khóa <code>"ma"</code> và tên trang phải giống hệt ở 2 nơi.</div>
+    <div class="note tip"><b>Mẹo</b><code>RepeatColumns="4"</code> và <code>RepeatDirection="Horizontal"</code> để xếp 4 sản phẩm một hàng (đề vẽ mấy cột thì ghi số đó). Dòng <code>if (Page.IsPostBack) return;</code> giữ cho danh sách không bị nạp lại khi bấm nút.</div>
+    <details><summary>Đề có trang "Xem chi tiết"? Làm thêm phần này</summary><div>
+      <p>Bấm nút Xem chi tiết thì sang trang ChiTiet.aspx hiện thông tin một sản phẩm. Làm theo thứ tự 4 đoạn code dưới đây.</p>
+      <div data-code="ctBtn"></div><div data-code="ctBtnCs"></div><div data-code="ct"></div><div data-code="ctCs"></div>
+    </div></details>
+  </article>
+
+  <article class="step" id="b5">
+    <div class="step-h"><div><h2><span class="badge">Câu 5</span>Thống kê</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">10 phút</span></div></div><button class="donebtn" data-done="b5">Đánh dấu đã xong</button></div>
+    <p class="goal" id="s5goal"></p>
+    <div class="cols" style="margin-top:16px">
+      <div class="note tip" style="margin:0"><b>Kiểu A: đếm hoặc tính tổng từ CSDL</b>Label <code>lblThongKe</code> ở cột phải (0.5 điểm), thêm 2 dòng vào Page_Load của MasterPage:<br><code>DataTable dt = kn.GetData("SELECT COUNT(*) FROM <span data-n="C.t">MATHANG</span>");</code><br><code>lblThongKe.Text = dt.Rows[0][0].ToString();</code><br>Đếm số dòng dùng <code>COUNT(*)</code>, tổng số lượng dùng <code>SUM(SoLuong)</code>.</div>
+      <div class="note warn" style="margin:0"><b>Kiểu B: đếm lượt truy cập</b>Label <code>lblTruyCap</code> ở cột phải. Trong <code>Global.asax.cs</code>: <code>Application_Start</code> đặt biến đếm bằng 0, <code>Session_Start</code> tăng 1 (mỗi phiên truy cập là 1 lượt). Page_Load của MasterPage gán biến đếm vào Label.</div>
+    </div>
+    <ol class="acts">
+      <li>Label và các dòng thống kê đã có sẵn trong code <code><span data-n="master">Site1</span>.Master</code> và <code>.Master.cs</code> bạn dán ở câu 3. Mở lại để chỉ cho thầy: Label ở cột phải, 2 dòng cuối hàm Page_Load.<figure class="shot md"><img src="img/vs/design.jpg" alt="Chế độ Design của MasterPage: cột phải có lblTruyCap và lblThongKe" loading="lazy" width="932" height="772"><figcaption>Bấm Design sẽ thấy 2 Label ở cột phải: [lblTruyCap] và [lblThongKe].</figcaption></figure></li>
+      <li class="s5visit">Đề có đếm lượt truy cập: bấm mũi tên ▸ cạnh <code>Global.asax</code>, bấm đúp <code>Global.asax.cs</code> (số 1). <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè.<figure class="shot sm"><img src="img/b/open-global.jpg" alt="Solution Explorer: Global.asax mở ra có Global.asax.cs" loading="lazy" width="332" height="400"><figcaption>Mở Global.asax.cs.</figcaption></figure><div data-code="glob"></div><figure class="shot"><img src="img/vs/global.jpg" alt="Global.asax.cs sau khi dán" loading="lazy" width="932" height="772"><figcaption>Lock() và UnLock() để 2 người vào cùng lúc không đếm sai.</figcaption></figure></li>
+      <li>Nhấn <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>: cột phải hiện con số. Đóng hẳn trình duyệt rồi chạy lại thì số lượt truy cập tăng lên.<figure class="shot"><img src="img/kq/vattu.jpg" alt="Trang web đề vật tư: cột phải hiện số lượt truy cập và tổng số sản phẩm" loading="lazy" width="800" height="177"><figcaption>Kết quả chạy thật đề vật tư: cột phải có số lượt truy cập và tổng số sản phẩm.</figcaption></figure></li>
+    </ol>
+    <div class="note info"><b>Ví dụ thầy giải</b>Đề ô tô: <code>kn.GetData("SELECT SUM(SoLuong) FROM OTO")</code> rồi gán <code>dt.Rows[0][0]</code> vào Label. Kết quả 11 vì cột SoLuong nhập 2 + 3 + 1 + 5. Hai, ba dòng là xong câu 5.</div>
+  </article>
+
+  <article class="step" id="b6">
+    <div class="step-h"><div><h2><span class="badge">Cuối</span>Kiểm tra trước khi nộp</h2><div class="pills"><span class="pill">10 phút</span></div></div><button class="donebtn" data-done="b6">Đánh dấu đã xong</button></div>
+    <div id="submitChecks" style="margin-top:8px"></div>
+    <div class="note tip"><b>Còn dư thời gian?</b>Thêm CSS cho đẹp hơn, hoặc làm trang chi tiết nếu đề có. Lưu tất cả bằng <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span> trước khi nộp.</div>
+  </article>
+</section>
+
+<!-- ================= BỘ ĐỀ ================= -->
+<section class="view" id="v-bo-de">
+  <h1 class="vh">8 đề và lời giải</h1>
+  <p class="lead">Chọn đề để xem đề bài, giao diện cần làm, ảnh chạy thật và lời giải đầy đủ. Bốc được đề lạ thì sửa tên bảng, tên cột ở mục đổi tên, code tự đổi theo.</p>
+  <div class="decks" id="decks"></div>
+  <div class="cols" style="margin-top:18px">
+    <div class="card"><h3 style="font-size:17px" id="dTitle"></h3><div id="dReq"></div></div>
+    <div><h3 style="font-size:17px;margin-bottom:10px">Giao diện cần làm <span class="small muted" style="font-weight:400">(bấm thử danh mục)</span></h3><div class="mock" id="dMock"></div>
+      <figure class="shot" style="margin-top:14px"><img id="dShot" src="img/kq/thethao.jpg" alt="Ảnh chạy thật của đề đang chọn" loading="lazy" width="800" height="363"><figcaption>Chạy thật trên máy bằng code bên dưới, đã bấm một danh mục.</figcaption></figure></div>
+  </div>
+  <details id="dForm"><summary>Đổi tên theo đề của bạn (tên project, tên bảng, tên cột)</summary><div><div class="form" id="dFields"></div><p class="small muted">Lưu tự động trên máy này. Bấm lại thẻ đề ở trên để về tên gốc.</p></div></details>
+  <h3 class="sec">Lời giải đầy đủ</h3>
+  <div id="dCode"></div>
+</section>
+
+<!-- ================= PHÒNG THI ================= -->
+<section class="view" id="v-phong-thi">
+  <h1 class="vh">Thi thử thực hành 90 phút</h1>
+  <p class="lead">Bốc ngẫu nhiên một đề, bấm giờ, làm trên Visual Studio không nhìn lời giải. Hết giờ thì tự chấm theo barem bên dưới.</p>
+  <div class="panel row" style="justify-content:space-between">
+    <div class="row"><button class="pri" id="pDraw">Bốc đề ngẫu nhiên</button><select id="pPick" aria-label="Chọn đề"></select></div>
+    <div class="row"><span class="timer" id="pTime" style="font-size:26px">90:00</span><button id="pGo">Bắt đầu</button><button id="pReset">Đặt lại</button></div>
+  </div>
+  <div class="cols" style="margin-top:18px">
+    <div class="card"><h3 style="font-size:17px" id="pTitle"></h3><div id="pReq"></div></div>
+    <div><h3 style="font-size:17px;margin-bottom:10px">Giao diện mẫu</h3><div class="mock" id="pMock"></div></div>
+  </div>
+  <h3 class="sec">Tự chấm <span class="muted small" style="font-weight:400">(barem ước tính; câu 2 và nửa điểm Label câu 5 là thầy nói rõ)</span></h3>
+  <div class="card"><div id="pRubric"></div><p style="margin:16px 0 0;display:flex;align-items:baseline;gap:8px">Tổng <b class="big" id="pScore" style="font-size:44px">0</b><span class="muted">/ 7.5</span></p></div>
+  <p><a href="#bo-de" id="pSol">Xem lời giải đề này</a></p>
+</section>
+
+<!-- ================= MẸO ================= -->
+<section class="view" id="v-meo">
+  <h1 class="vh">Mẹo, phím tắt và sửa lỗi</h1>
+  <p class="lead">Đọc một lượt trước ngày thi. Đang làm mà gặp lỗi thì tra bảng sửa lỗi ở cuối trang.</p>
+  <h3 class="sec" style="margin-top:8px">Mẹo làm nhanh</h3>
+  <div class="tips" id="tips"></div>
+  <h3 class="sec">Phím tắt Visual Studio nên thuộc</h3>
+  <div class="tbl scroll"><table class="stack keys"><thead><tr><th>Phím</th><th>Làm gì</th><th>Dùng ở đâu</th></tr></thead><tbody id="keyRows"></tbody></table></div>
+  <h3 class="sec">Gặp lỗi thì tra ở đây</h3>
+  <div class="tbl scroll"><table class="stack err"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th><th>Cách sửa</th></tr></thead><tbody id="errRows"></tbody></table></div>
+</section>
+
+</main>
+</div>
+<dialog id="lb" aria-label="Ảnh phóng to"><img alt=""></dialog>
+<script src="quiz.js"></script>
+<script src="gen.js"></script>
+<script src="th.js"></script>
+<script>
+{
+  const TITLES={'tong-quan':'Tổng quan','hoc':'Học từng câu','thi':'Thi thử trắc nghiệm','tung-buoc':'Làm từng bước','bo-de':'8 đề và lời giải','phong-thi':'Thi thử 90 phút','meo':'Mẹo, phím tắt, sửa lỗi'};
+  const views=Object.keys(TITLES),side=document.getElementById('side'),scrim=document.getElementById('scrim');
+  const menu=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o)};
+  function route(){
+    let h=location.hash.slice(1);
+    if(!views.includes(h))h='tong-quan';
+    for(const v of views)document.getElementById('v-'+v).classList.toggle('on',v===h);
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+    document.getElementById('topTitle').textContent=TITLES[h];
+    document.title=TITLES[h]+' · Ôn thi IS385';
+    menu(false);
+    if(window.onView)window.onView(h);
+  }
+  addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+  document.getElementById('menuBtn').onclick=()=>menu(true);
+  scrim.onclick=()=>menu(false);
+  const tb=document.getElementById('themeBtn');
+  const setIcon=()=>tb.querySelector('use').setAttribute('href',document.documentElement.dataset.theme==='dark'?'#i-sun':'#i-moon');
+  tb.onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;try{localStorage.setItem('is385.theme',d?'dark':'light')}catch(e){}setIcon()};
+  setIcon();
+  const lb=document.getElementById('lb');
+  document.addEventListener('click',e=>{const i=e.target.closest('figure.shot img');if(i){lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.showModal()}else if(e.target===lb||e.target.parentNode===lb)lb.close()});
+  route();
+}
+</script>
+</body>
+</html>

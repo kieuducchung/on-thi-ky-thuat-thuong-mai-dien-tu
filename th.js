@@ -201,3 +201,22 @@ $('errRows').innerHTML=ERR.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')
 
 stepsRender();
 }
+
+// Thanh các bước sáng lên theo bước đang đọc; nút lên đầu trang
+(function(){
+  const links=[...document.querySelectorAll('#stepnav [data-go]')];
+  let last='';
+  const spy=()=>{
+    if(!document.getElementById('v-tung-buoc')?.offsetParent)return;
+    let id=links[0]?.dataset.go;
+    for(const a of links){const el=document.getElementById(a.dataset.go);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)id=a.dataset.go}
+    if(id===last)return;last=id;
+    links.forEach(a=>{const on=a.dataset.go===id;a.classList.toggle('cur',on);if(on){a.setAttribute('aria-current','step');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
+  };
+  addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>{last='';setTimeout(spy,50)});spy();
+  const b=document.createElement('button');b.id='toTop';b.type='button';b.setAttribute('aria-label','Lên đầu trang');
+  b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  b.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  document.body.appendChild(b);
+  addEventListener('scroll',()=>b.classList.toggle('show',scrollY>900),{passive:true});
+})();

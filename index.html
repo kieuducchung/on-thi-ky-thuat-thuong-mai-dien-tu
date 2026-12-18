@@ -232,6 +232,80 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94
 dialog#lb::backdrop{background:rgba(8,10,22,.82)}
 dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- mềm mại: bo tròn lớn, bóng nhẹ thay viền cứng, chữ thoáng ---- */
+:root{--bg:#f6f5fb;--ink:#24233b;--mut:#66657f;--line:#ecebf4;--line2:#dedcec;--pri:#6246ea;--pri-soft:#f0ecff;--pri-txt:#5235d6;--sh:0 1px 2px rgba(50,38,120,.04),0 10px 30px -12px rgba(50,38,120,.14);--sh2:0 2px 4px rgba(50,38,120,.05),0 18px 40px -14px rgba(50,38,120,.22);--ease:cubic-bezier(.2,.7,.3,1)}
+[data-theme=dark]{--bg:#12132a;--card:#1b1d38;--ink:#e9ebf7;--mut:#a3a9c8;--pri:#7a62f0;--pri-soft:#262050;--pri-txt:#c4b8ff;--line:#2a2c4c;--line2:#3a3d62;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -12px rgba(0,0,0,.5);--sh2:0 18px 40px -14px rgba(0,0,0,.6)}
+body{font-size:16px;line-height:1.7}
+button{border-radius:12px;transition:background .2s var(--ease),border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+button:hover:not([disabled]){background:var(--pri-soft);border-color:color-mix(in srgb,var(--pri) 45%,transparent)}
+button.pri:hover:not([disabled]){background:var(--pri);filter:brightness(1.07);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--pri) 70%,transparent)}
+button:active:not([disabled]){transform:scale(.98)}
+input,select{border-radius:12px;border-color:var(--line2)}
+input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px;border-radius:10px}
+.side{border-right:0;box-shadow:1px 0 0 var(--line);padding:22px 16px 18px}
+.nav a{border-radius:12px;padding:9px 12px;transition:background .2s,color .2s}
+.nav a.on{box-shadow:inset 3px 0 0 var(--pri)}
+.side-foot{border-top:0;background:var(--bg);border-radius:16px;padding:14px 14px 10px;margin:14px 0 0}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.card,.panel,.tbl,.qcard,.step{border:0;box-shadow:var(--sh)}
+.card,.panel,.tbl{border-radius:20px}
+.qcard,.step{border-radius:24px}
+.stat,.qi{transition:transform .25s var(--ease),box-shadow .25s}
+.stat:hover,.qi:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.hero{border-radius:28px;box-shadow:0 24px 50px -24px rgba(70,40,200,.55)}
+.hero .row a{border-radius:14px}
+.browser{border-radius:16px}
+.chip{border-color:var(--line2)}
+.opt{border-radius:16px;border-color:var(--line2);padding:14px 16px;transition:background .2s,border-color .2s}
+.opt b{border-radius:10px;border:0;background:var(--pri-soft);color:var(--pri-txt)}
+.ex,.note,details{border-radius:16px}
+.ex{border:0}
+.timer{border-radius:12px}
+/* thanh các bước */
+.brand .logo{color:#fff;font-size:15px;border-radius:14px}
+.stepnav{padding:12px 2px 14px;gap:8px;background:linear-gradient(var(--bg) 82%,transparent);scrollbar-width:none}
+.stepnav::-webkit-scrollbar{display:none}
+.stepnav a{border:0;box-shadow:var(--sh);padding:8px 15px;transition:background .2s,color .2s,box-shadow .2s}
+.stepnav a:hover{color:var(--pri-txt)}
+.stepnav a.cur{background:var(--pri);color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--pri) 80%,transparent)}
+.stepnav a.done{border:0}
+.stepnav a.done.cur{background:var(--ok);color:#fff}
+/* một bước */
+.step{padding:clamp(20px,3.4vw,36px);margin:20px 0 32px}
+.step-h{border-bottom:0;padding-bottom:4px}
+.badge{border-radius:10px;background:linear-gradient(135deg,var(--pri),#7d5cff)}
+.pill{border:0;background:var(--bg)}
+.goal{background:var(--pri-soft);color:var(--ink);border-radius:16px;padding:14px 18px;margin-top:16px}
+.acts{margin-top:26px}
+.acts>li{padding:0 0 34px 54px;max-width:78ch}
+.acts>li::before{width:36px;height:36px;top:-4px;background:linear-gradient(135deg,var(--pri),#7d5cff);color:#fff;font-size:15px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--pri) 80%,transparent)}
+.acts>li::after{left:17.5px;top:40px;width:2px;border-radius:2px;background:var(--pri-soft)}
+.acts>li:has(figure),.acts figure{max-width:none}
+.ui{background:var(--pri-soft);color:var(--pri-txt);border:0;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.kbd{border-radius:8px;box-shadow:0 1px 0 var(--line2)}
+code{border:0;border-radius:7px;background:color-mix(in srgb,var(--pri-soft) 70%,var(--bg))}
+figure{margin:16px 0 6px}
+figure.shot{border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);transition:box-shadow .25s,transform .25s var(--ease)}
+figure.shot:hover{box-shadow:var(--sh2)}
+figure.shot img{border-radius:18px 18px 0 0}
+figure.shot figcaption{border-top:0;background:none;padding:10px 16px 12px}
+.figs{gap:16px}
+.note{border:0;padding:16px 20px;line-height:1.65}
+.note>b:first-child{margin-bottom:4px}
+.codebox{border:0;border-radius:18px;box-shadow:var(--sh)}
+.codehead{padding:10px 10px 10px 18px}
+.codehead button{border-radius:10px}
+details{border:0;box-shadow:var(--sh)}
+.deck{border:0;box-shadow:var(--sh);border-radius:18px;transition:box-shadow .2s,transform .2s var(--ease)}
+.deck:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.deck.on{box-shadow:inset 0 0 0 2px var(--pri)}
+.mock{border-radius:16px}
+dialog#lb img{border-radius:16px}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:30;width:48px;height:48px;border-radius:50%;padding:0;border:0;background:var(--pri);color:#fff;box-shadow:var(--sh2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);transform:translateY(8px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--pri);filter:brightness(1.08)}
+@media(max-width:600px){.acts>li{padding-left:44px}.acts>li::before{width:32px;height:32px;font-size:14px}.acts>li::after{left:15.5px;top:36px}.step{border-radius:20px}.goal{padding:12px 14px}#toTop{right:14px;bottom:14px}}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.qi{grid-template-columns:40px minmax(0,1fr)}.qi em{grid-column:2}.acts>li{padding-left:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

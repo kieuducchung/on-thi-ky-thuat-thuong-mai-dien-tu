@@ -22,7 +22,7 @@ function renderCodes(){
   $('dCode').querySelectorAll('[data-k]').forEach(el=>fill(el,by[el.dataset.k]));
   // tên file, tên bảng trong lời hướng dẫn
   const names={proj:cur.proj,master:cur.master,page:cur.page,'P.t':cur.P.t,'C.t':cur.C.t};
-  document.querySelectorAll('[data-n]').forEach(el=>{el.textContent=names[el.dataset.n]||''});
+  document.querySelectorAll('[data-n]:not(.chip)').forEach(el=>{el.textContent=names[el.dataset.n]||''});
   const s5=s5items(cur).map(s=>s.label);
   $('s5goal').textContent='Kết quả cần có: cột phải hiện '+s5.join(' và ')+'. Riêng cái Label hiện trên giao diện đã được 0.5 điểm.';
 }
@@ -94,7 +94,7 @@ const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'s
 $('stepnav').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();$(a.dataset.go).scrollIntoView({behavior:smooth()})});
 function stepsRender(){
   save('is385.steps',done);
-  document.querySelectorAll('[data-done]').forEach(b=>{const on=!!done[b.dataset.done];b.classList.toggle('on',on);b.textContent=on?'✓ Đã xong':'Đánh dấu đã xong'});
+  document.querySelectorAll('[data-done]').forEach(b=>{const on=!!done[b.dataset.done];b.classList.toggle('on',on);b.textContent=on?'Đã xong':'Đánh dấu đã xong'});
   document.querySelectorAll('#stepnav [data-go]').forEach(a=>a.classList.toggle('done',!!done[a.dataset.go]));
   dash();
 }
@@ -107,11 +107,12 @@ function dash(){
   const S=load('is385.study',{}),known=Object.values(S.res||{}).filter(v=>v===1).length;
   const n=STEPS.filter(s=>done[s]).length,h=load('is385.hist',[]);
   $('dQ').innerHTML=known+'<small>/49</small>';$('sideQ').textContent=known+'/49';
-  $('dQBar').style.width=$('sideQBar').style.width=(known/49*100)+'%';
+  $('dQBar').style.width=(known/49*100)+'%';
   $('dS').innerHTML=n+'<small>/7</small>';$('sideS').textContent=n+'/7';
-  $('dSBar').style.width=$('sideSBar').style.width=(n/7*100)+'%';
-  if(h.length){const sc=r=>r.c/r.n*10,last=h[h.length-1];$('dX').innerHTML=sc(last).toFixed(1)+'<small>/10</small>';$('dXSub').textContent='Lần gần nhất. Cao nhất '+Math.max(...h.map(sc)).toFixed(1)+' sau '+h.length+' lần thi.'}
-  else{$('dX').textContent='–';$('dXSub').textContent='Chưa thi lần nào'}
+  $('dSBar').style.width=(n/7*100)+'%';
+  document.querySelectorAll('.qi[data-step]').forEach(q=>q.classList.toggle('done',!!done[q.dataset.step]));
+  if(h.length){const sc=r=>r.c/r.n*10,last=h[h.length-1];$('dX').innerHTML=sc(last).toFixed(1)+'<small>/10</small>';$('sideX').textContent=sc(last).toFixed(1)+'/10';$('dXSub').textContent='Lần gần nhất. Cao nhất '+Math.max(...h.map(sc)).toFixed(1)+' sau '+h.length+' lần thi.'}
+  else{$('dX').textContent='–';$('sideX').textContent='';$('dXSub').textContent='Chưa thi lần nào'}
 }
 window.onView=h=>{dash();if(h==='tung-buoc'&&pending){const id=pending;pending=null;requestAnimationFrame(()=>$(id).scrollIntoView())}};
 addEventListener('click',dash);addEventListener('keyup',dash);
@@ -206,11 +207,23 @@ stepsRender();
 (function(){
   const links=[...document.querySelectorAll('#stepnav [data-go]')];
   let last='';
+  // ruy băng đánh dấu bước đang đọc dở; lưu lại để lần sau mở trang vẫn còn
+  const go=document.querySelector('.hero .w');
+  const mark=id=>{
+    try{localStorage.setItem('is385.last',id)}catch(e){}
+    document.querySelectorAll('.step.last').forEach(s=>s.classList.remove('last'));
+    document.getElementById(id)?.classList.add('last');
+    document.querySelectorAll('.qi[data-step]').forEach(q=>q.classList.toggle('cur',q.dataset.step===id));
+    const a=links.find(l=>l.dataset.go===id);
+    if(go&&a){go.dataset.step=id;const ct=document.getElementById('contTitle');if(ct)ct.textContent=a.textContent.trim()}
+  };
+  try{const s=localStorage.getItem('is385.last');if(s&&document.getElementById(s))mark(s)}catch(e){}
   const spy=()=>{
     if(!document.getElementById('v-tung-buoc')?.offsetParent)return;
     let id=links[0]?.dataset.go;
     for(const a of links){const el=document.getElementById(a.dataset.go);if(el&&el.getBoundingClientRect().top<=innerHeight*.4)id=a.dataset.go}
     if(id===last)return;last=id;
+    if(id!=='b0')mark(id);
     links.forEach(a=>{const on=a.dataset.go===id;a.classList.toggle('cur',on);if(on){a.setAttribute('aria-current','step');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
   };
   addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',()=>{last='';setTimeout(spy,50)});spy();

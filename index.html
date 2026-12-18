@@ -248,7 +248,7 @@ h3.sub{font-size:17px;font-weight:800;margin:30px 0 10px}.sub-p{margin:0 0 10px;
 .codehead .fn{font:600 13px var(--mono);color:#fff}
 .codehead .how{display:block;color:#a9adcc;font-size:12.5px;margin-top:1px}
 .codehead button{background:#5b5bd6;border-color:transparent;color:#fff;min-height:36px;font-size:13px;padding:4px 16px;flex:none;border-radius:10px}
-.codehead button:hover:not([disabled]){background:#7471ee;color:#fff;border-color:transparent}
+.codehead button:hover:not([disabled]){background:#4646b8;color:#fff;border-color:transparent}
 .codebox pre{margin:0;padding:16px 18px;max-height:460px;overflow:auto;font:13px/1.65 var(--mono);color:var(--code-ink);tab-size:4;scrollbar-color:#3a3e62 transparent}
 .codebox code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal;color:inherit;border-radius:0}
 details{border:1px solid var(--line);border-radius:18px;margin:14px 0;background:var(--card);box-shadow:var(--sh)}
@@ -381,6 +381,76 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
   .qi em{grid-column:2;justify-self:start}.qi:not(.done):not(.cur) em{display:none}
   .dgrid .card{padding:18px 16px}
 }
+/* ---------- Học thuộc ---------- */
+.th-set{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:center}
+.th-leg{margin:0}
+.lg .blk{display:inline-block;width:3.2ch;height:1.15em;vertical-align:-3px;border-radius:4px;background:rgba(255,255,255,.1);border-bottom:2px dashed #8f96d6}
+.chain{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;padding:0;margin:6px 0 4px}
+.chain li{display:flex;align-items:center}
+.chain li+li::before{content:"";width:22px;height:12px;margin:0 3px;flex:none;background:var(--mut);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6h18M14 1l5 5-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12'%3E%3Cpath d='M1 6h18M14 1l5 5-5 5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chain span{background:var(--pri-soft);color:var(--pri-txt);border-radius:12px;padding:7px 13px;font-weight:700;font-size:14.5px;line-height:1.35}
+.dn{color:var(--warn);font-weight:700}
+.chain .dn{color:inherit}
+.th-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:30px}
+.th-h h3.sub{margin:0}
+.th-p{margin:6px 0 0}
+.th-btns{display:flex;flex-wrap:wrap;gap:8px}
+.th-btns button{min-height:38px;font-size:14px;padding:6px 14px}
+.fl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.fc{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .2s}
+.fc.open{border-color:color-mix(in srgb,var(--pri) 40%,var(--line))}
+.fc-q{width:100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-align:left;border:0;border-radius:0;background:none;padding:11px 16px;min-height:54px;font-weight:600}
+.fc-q .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri-txt);font-weight:800;font-size:14px}
+.fc-q b{font-size:15.5px}
+.fc-q .mk{margin:0}
+.fc-q i{margin-left:auto;font-style:normal;font-size:13px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:2px 11px}
+.fc-a{display:none;padding:0 18px 14px 58px;line-height:1.6}
+.fc.open .fc-a{display:block}
+.fc.open .fc-q .n{background:var(--pri);color:#fff}
+.ord{display:grid;gap:12px;margin-top:12px}
+.ord p{margin:0}
+.ord-done{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ord-done li{display:flex;gap:12px;align-items:center;padding:9px 14px;border-radius:14px;background:var(--ok-soft);font-weight:600}
+.ord-done .n{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:13px;font-weight:800}
+.ord-pool{display:flex;flex-wrap:wrap;gap:8px}
+.ord-pool button{border-radius:999px;font-size:14.5px}
+.ord-pool button.no{animation:th-no .4s;border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+@keyframes th-no{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.ord-msg{font-weight:700;color:var(--ok);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ord-msg:empty{display:none}
+.th-modes{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.seg{display:inline-flex;gap:2px;padding:4px;background:var(--s2);border:1px solid var(--line);border-radius:14px}
+.seg button{border:0;background:none;min-height:38px;padding:6px 15px;border-radius:10px;font-size:14px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--pri-txt);box-shadow:var(--sh)}
+.th-hard{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer}
+.th-hard input{margin:0}
+.th-code pre{max-height:none}
+.codebox .dn{color:#ffd27a;background:rgba(255,210,122,.12);border-radius:3px}
+.codebox .tb{color:#fff;font-weight:600;text-decoration:underline 2px #8f96d6;text-underline-offset:4px}
+.codebox button.bl{display:inline-block;vertical-align:-3px;height:1.45em;min-height:0;padding:0;margin:0;border:0;border-bottom:2px dashed #8f96d6;border-radius:4px 4px 0 0;background:rgba(255,255,255,.09);font:inherit;line-height:1.45em;color:#9ef0c4;overflow:hidden;white-space:pre;text-align:left;box-shadow:none;transition:background .15s}
+.codebox button.bl:hover:not([disabled]){background:rgba(143,150,214,.28);color:#9ef0c4;border-color:#8f96d6}
+.codebox button.bl.open{background:rgba(67,207,143,.13);border-bottom-style:solid;border-color:#43cf8f}
+.codebox input.gi{display:inline-block;vertical-align:-3px;height:1.5em;min-height:0;margin:0;padding:0 3px;font:inherit;color:#fff;background:rgba(255,255,255,.08);border:0;border-bottom:2px solid #8f96d6;border-radius:4px 4px 0 0;accent-color:auto}
+.codebox input.gi:focus{outline:2px solid #8f96d6;outline-offset:1px;background:rgba(143,150,214,.2)}
+.codebox input.gi.ok{border-color:#43cf8f;background:rgba(67,207,143,.16)}
+.codebox input.gi.gan{border-color:#f0b94f;background:rgba(240,185,79,.18)}
+.codebox input.gi.bad{border-color:#ff7a7a;background:rgba(255,122,122,.18)}
+.codebox input.gi.shown{border-color:#b39cff;background:rgba(179,156,255,.18);color:#e2d9ff}
+.th-foot{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 14px;background:var(--code-head);color:#c9cce6;font-size:13.5px}
+.th-foot button{min-height:36px;font-size:13.5px;padding:4px 14px;background:#33375a;border-color:#4a4f7a;color:#e4e6f7;border-radius:10px}
+.th-foot button:hover:not([disabled]){background:#40456e;color:#fff;border-color:#5d6394}
+.th-foot button.pri{background:#4b4bc4;border-color:transparent;color:#fff;box-shadow:none}
+.th-foot button.pri:hover:not([disabled]){background:#3e3eb0}
+.th-foot .cnt{margin-left:auto}
+.th-diff td:nth-child(2){font-family:var(--mono);font-size:14px}
+.th-rev{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}
+.th-rev h3.sub{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.th-rev .badge{font-size:13px}
+.th-cue{margin:12px 0 0;padding-left:24px;columns:2 300px;column-gap:32px}
+.th-cue li{margin:4px 0;break-inside:avoid}
+.th-cue .mk{margin:0 0 0 4px}
+.pill.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+@media(max-width:760px){.th-set{grid-template-columns:minmax(0,1fr)}.fc-a{padding-left:18px}.fc-q i{display:none}.fc-q{flex-wrap:nowrap}.th-foot .cnt{margin-left:0;flex-basis:100%}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -396,6 +466,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7.5V19a2 2 0 0 0 2 2h9"/><path d="M11 9h5M11 13h3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
 </svg>
 
@@ -408,6 +479,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
     <a href="#thi"><svg><use href="#i-clock"/></svg>Thi thử trắc nghiệm<i id="sideX"></i></a>
     <h6>Thực hành Visual Studio</h6>
     <a href="#tung-buoc"><svg><use href="#i-steps"/></svg>Làm từng bước<i id="sideS">0/7</i></a>
+    <a href="#hoc-thuoc"><svg><use href="#i-cards"/></svg>Học thuộc<i id="sideT">0/6</i></a>
     <a href="#bo-de"><svg><use href="#i-code"/></svg>8 đề và lời giải</a>
     <a href="#phong-thi"><svg><use href="#i-flag"/></svg>Thi thử 90 phút</a>
     <a href="#meo"><svg><use href="#i-bulb"/></svg>Mẹo, phím tắt, sửa lỗi</a>
@@ -480,12 +552,30 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
       <ol class="req">
         <li><b>Buổi 1:</b> mở <a href="#tung-buoc">Làm từng bước</a>, làm Bước 0 đến Câu 2 trên máy. Build không lỗi là đạt.</li>
         <li><b>Buổi 2:</b> làm Câu 3 đến Câu 5, chạy lên bấm danh mục ra đúng sản phẩm.</li>
+        <li><b>Mỗi tối 15 phút:</b> mở <a href="#hoc-thuoc">Học thuộc</a>, che code rồi tự gõ lại từng câu đến khi chấm đúng hết.</li>
         <li><b>Buổi 3:</b> xóa project, làm lại đề 1 từ đầu, chỉ nhìn code khi bí.</li>
         <li><b>Buổi 4–5:</b> <a href="#phong-thi">Thi thử 90 phút</a> với 2–3 đề khác. Mục tiêu xong dưới 60 phút.</li>
         <li><b>Trước ngày thi:</b> đọc <a href="#meo">Mẹo và sửa lỗi</a>, thi thử trắc nghiệm 49 câu.</li>
       </ol>
     </div>
   </div>
+</section>
+
+<!-- ================= HỌC THUỘC ================= -->
+<section class="view" id="v-hoc-thuoc">
+  <h1 class="vh">Học thuộc code và thao tác</h1>
+  <p class="lead">Đề nào cũng một khuôn 5 câu, nên chỉ cần thuộc một bộ. Mỗi câu có câu thần chú để nhớ thứ tự, thẻ thao tác bấm để lật, code che đúng phần phải tự gõ và bảng những chỗ đổi theo đề.</p>
+  <div class="panel setup th-set">
+    <label>Tên bảng, tên cột theo đề<select id="thDeck"></select></label>
+    <ul class="legend th-leg">
+      <li><span class="lg"><span class="vs">abc</span></span>Chữ mờ: VS tạo sẵn, không cần thuộc</li>
+      <li><span class="lg"><span class="blk"></span></span>Ô gạch: phải thuộc, bấm để xem</li>
+      <li><span class="lg"><span class="dn">abc</span></span>Chữ vàng: đổi theo đề, đọc trong đề</li>
+      <li><span class="lg"><span class="cp">abc</span></span>Chữ xanh: chép từ chỗ đã làm</li>
+    </ul>
+  </div>
+  <nav class="stepnav" id="thTabs" aria-label="Các câu"></nav>
+  <div id="thBody"></div>
 </section>
 
 <!-- ================= TRẮC NGHIỆM: HỌC ================= -->
@@ -928,14 +1018,15 @@ using System.Data.SqlClient;
 
 </main>
 </div>
-<nav class="bnav" aria-label="Đi nhanh"><a href="#tong-quan"><svg><use href="#i-home"/></svg>Tổng quan</a><a href="#hoc"><svg><use href="#i-book"/></svg>Trắc nghiệm</a><a href="#tung-buoc"><svg><use href="#i-steps"/></svg>Từng bước</a><a href="#bo-de"><svg><use href="#i-code"/></svg>8 đề</a><a href="#meo"><svg><use href="#i-bulb"/></svg>Mẹo</a></nav>
+<nav class="bnav" aria-label="Đi nhanh"><a href="#tong-quan"><svg><use href="#i-home"/></svg>Tổng quan</a><a href="#hoc"><svg><use href="#i-book"/></svg>Trắc nghiệm</a><a href="#tung-buoc"><svg><use href="#i-steps"/></svg>Từng bước</a><a href="#hoc-thuoc"><svg><use href="#i-cards"/></svg>Học thuộc</a><a href="#meo"><svg><use href="#i-bulb"/></svg>Mẹo</a></nav>
 <dialog id="lb" aria-label="Ảnh phóng to"><img alt=""></dialog>
 <script src="quiz.js"></script>
 <script src="gen.js"></script>
 <script src="th.js"></script>
+<script src="thuoc.js"></script>
 <script>
 {
-  const TITLES={'tong-quan':'Tổng quan','hoc':'Học từng câu','thi':'Thi thử trắc nghiệm','tung-buoc':'Làm từng bước','bo-de':'8 đề và lời giải','phong-thi':'Thi thử 90 phút','meo':'Mẹo, phím tắt, sửa lỗi'};
+  const TITLES={'tong-quan':'Tổng quan','hoc':'Học từng câu','thi':'Thi thử trắc nghiệm','tung-buoc':'Làm từng bước','hoc-thuoc':'Học thuộc','bo-de':'8 đề và lời giải','phong-thi':'Thi thử 90 phút','meo':'Mẹo, phím tắt, sửa lỗi'};
   const views=Object.keys(TITLES),side=document.getElementById('side'),scrim=document.getElementById('scrim');
   const menu=o=>{side.classList.toggle('open',o);scrim.classList.toggle('open',o)};
   function route(){

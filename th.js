@@ -21,14 +21,14 @@ function renderCodes(){
   $('dCode').innerHTML=part(main)+`<details><summary>Phần mở rộng: trang Xem chi tiết (chỉ làm khi đề yêu cầu)</summary><div>${part(det)}</div></details>`;
   $('dCode').querySelectorAll('[data-k]').forEach(el=>fill(el,by[el.dataset.k]));
   // tên file, tên bảng trong lời hướng dẫn
-  const names={proj:cur.proj,master:cur.master,page:cur.page,'P.t':cur.P.t,'C.t':cur.C.t,'P.k':cur.P.k,'P.n':cur.P.n,'P.title':cur.P.title,s5label:cur.s5label,
+  const names={proj:cur.proj,master:cur.master,page:cur.page,'P.t':cur.P.t,'C.t':cur.C.t,'P.k':cur.P.k,'P.n':cur.P.n,'P.title':cur.P.title,s5label:cur.s5label,'C.label':cur.C.label,'P.label':cur.P.label,
     'C.n':role(cur,'n'),'C.img':role(cur,'img'),'C.info':role(cur,'info'),'C.qty':role(cur,'qty')||'SoLuong'};
   // câu 1: bảng cột để gõ vào lưới và dữ liệu mẫu để gõ vào Show Table Data
   const typ=t=>t.toLowerCase().replace('(max)','(MAX)'),plain=v=>String(v).replace(/^N?'(.*)'$/,'$1');
   const head=a=>`<thead><tr>${a.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>`;
   $('colTbl').innerHTML=`<div class="tbl scroll" style="margin:12px 0"><table class="stack">${head(['Name','Data Type','Ghi chú'])}<tbody>${cur.C.cols.map(x=>`<tr><td><code>${esc(colName(cur,x))}</code></td><td>${esc(x[0]==='fk'?'int':typ(x[2]))}</td><td>${x[0]==='k'?'khóa chính (dòng Id có sẵn, chỉ đổi tên)':x[0]==='fk'?'khóa ngoại, trùng tên khóa bảng '+esc(cur.P.t):x[0]==='img'?'tên file hình':x[0]==='qty'?'số lượng (câu 5 cộng cột này)':''}</td></tr>`).join('')}</tbody></table></div>`;
   const cc=cur.C.cols;
-  $('rowTbl').innerHTML=`<p class="small muted" style="margin:14px 0 6px">Dữ liệu gõ cho đề đang chọn (bảng ${esc(cur.P.t)} trước, ${esc(cur.C.t)} sau):</p><div class="figs"><div class="tbl scroll"><table>${head([cur.P.k,cur.P.n])}<tbody>${cur.P.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r)}</td></tr>`).join('')}</tbody></table></div><div class="tbl scroll"><table>${head(cc.map(x=>colName(cur,x)))}<tbody>${cur.C.rows.map((r,i)=>`<tr>${cc.map(x=>`<td>${esc(plain(sampleVal(cur,x,r,i)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  $('rowTbl').innerHTML=`<p class="small muted" style="margin:14px 0 6px">Dữ liệu gõ cho đề đang chọn. Bảng ${esc(cur.P.t)}:</p><div class="tbl scroll" style="max-width:420px"><table class="cells-nw">${head([cur.P.k,cur.P.n])}<tbody>${cur.P.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r)}</td></tr>`).join('')}</tbody></table></div><p class="small muted" style="margin:14px 0 6px">Bảng ${esc(cur.C.t)} (gõ sau khi xong bảng ${esc(cur.P.t)}):</p><div class="tbl scroll"><table class="cells-nw">${head(cc.map(x=>colName(cur,x)))}<tbody>${cur.C.rows.map((r,i)=>`<tr>${cc.map(x=>`<td>${esc(plain(sampleVal(cur,x,r,i)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   document.querySelectorAll('[data-n]:not(.chip)').forEach(el=>{el.textContent=names[el.dataset.n]||''});
   const s5=s5items(cur).map(s=>s.label);
   $('s5goal').textContent='Kết quả cần có: cột phải hiện '+s5.join(' và ')+'. Riêng cái Label hiện trên giao diện đã được 0.5 điểm.';

@@ -1,11 +1,11 @@
 {
 const {esc,load,save}=window.QZ;
-const {DECKS,fresh,gen,genDetail,s5items,role,colName}=window.GEN;
+const {DECKS,fresh,gen,genDetail,s5items,role,colName,sampleVal}=window.GEN;
 const $=id=>document.getElementById(id);
 
-let cur=load('is385.cfg',null);
-if(!cur||!cur.C||!cur.C.cols||!DECKS.some(d=>d.id===cur.id))cur=fresh('thethao');
-const keep=()=>save('is385.cfg',cur);
+let cur=load('is385.cfg2',null);
+if(!cur||!cur.C||!cur.C.cols||!DECKS.some(d=>d.id===cur.id))cur=fresh('canho');
+const keep=()=>save('is385.cfg2',cur);
 const deckNo=id=>DECKS.findIndex(d=>d.id===id)+1;
 
 /* ---------- ô code ---------- */
@@ -21,7 +21,14 @@ function renderCodes(){
   $('dCode').innerHTML=part(main)+`<details><summary>Phần mở rộng: trang Xem chi tiết (chỉ làm khi đề yêu cầu)</summary><div>${part(det)}</div></details>`;
   $('dCode').querySelectorAll('[data-k]').forEach(el=>fill(el,by[el.dataset.k]));
   // tên file, tên bảng trong lời hướng dẫn
-  const names={proj:cur.proj,master:cur.master,page:cur.page,'P.t':cur.P.t,'C.t':cur.C.t};
+  const names={proj:cur.proj,master:cur.master,page:cur.page,'P.t':cur.P.t,'C.t':cur.C.t,'P.k':cur.P.k,'P.n':cur.P.n,'P.title':cur.P.title,s5label:cur.s5label,
+    'C.n':role(cur,'n'),'C.img':role(cur,'img'),'C.info':role(cur,'info'),'C.qty':role(cur,'qty')||'SoLuong'};
+  // câu 1: bảng cột để gõ vào lưới và dữ liệu mẫu để gõ vào Show Table Data
+  const typ=t=>t.toLowerCase().replace('(max)','(MAX)'),plain=v=>String(v).replace(/^N?'(.*)'$/,'$1');
+  const head=a=>`<thead><tr>${a.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>`;
+  $('colTbl').innerHTML=`<div class="tbl scroll" style="margin:12px 0"><table class="stack">${head(['Name','Data Type','Ghi chú'])}<tbody>${cur.C.cols.map(x=>`<tr><td><code>${esc(colName(cur,x))}</code></td><td>${esc(x[0]==='fk'?'int':typ(x[2]))}</td><td>${x[0]==='k'?'khóa chính (dòng Id có sẵn, chỉ đổi tên)':x[0]==='fk'?'khóa ngoại, trùng tên khóa bảng '+esc(cur.P.t):x[0]==='img'?'tên file hình':x[0]==='qty'?'số lượng (câu 5 cộng cột này)':''}</td></tr>`).join('')}</tbody></table></div>`;
+  const cc=cur.C.cols;
+  $('rowTbl').innerHTML=`<p class="small muted" style="margin:14px 0 6px">Dữ liệu gõ cho đề đang chọn (bảng ${esc(cur.P.t)} trước, ${esc(cur.C.t)} sau):</p><div class="figs"><div class="tbl scroll"><table>${head([cur.P.k,cur.P.n])}<tbody>${cur.P.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r)}</td></tr>`).join('')}</tbody></table></div><div class="tbl scroll"><table>${head(cc.map(x=>colName(cur,x)))}<tbody>${cur.C.rows.map((r,i)=>`<tr>${cc.map(x=>`<td>${esc(plain(sampleVal(cur,x,r,i)))}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
   document.querySelectorAll('[data-n]:not(.chip)').forEach(el=>{el.textContent=names[el.dataset.n]||''});
   const s5=s5items(cur).map(s=>s.label);
   $('s5goal').textContent='Kết quả cần có: cột phải hiện '+s5.join(' và ')+'. Riêng cái Label hiện trên giao diện đã được 0.5 điểm.';
@@ -161,8 +168,10 @@ ptRender();
 const TIPS=[
 ['tip','Thuộc khuôn, không thuộc từng đề','Mọi đề chỉ khác tên bảng và tên cột. Luyện đề 1 đến khi làm được không cần nhìn, rồi đổi tên cho đề khác.'],
 ['tip','Làm câu 2 trước, câu 3–5 dùng lại','Có lớp xuly rồi thì chỗ nào cần dữ liệu cũng chỉ còn 1 dòng: kn.GetData("select ...").'],
-['tip','Một New Query cho cả câu 1','Dán code tạo bảng cha, bảng con và INSERT vào cùng một New Query, Execute một lần. Nhanh hơn nhiều so với gõ từng ô.'],
-['tip','Dán đè cả file','Ctrl+A rồi Ctrl+V cả file thay vì sửa từng dòng. Chỉ cần dòng đầu file (Inherits) và namespace đúng tên project là chạy.'],
+['tip','Câu 1 không cần gõ code','Tên cột gõ vào lưới, kiểu dữ liệu chọn trong danh sách, dữ liệu gõ thẳng vào Show Table Data (Tab sang ô, Enter xuống dòng). Chỉ sửa tay đúng 1 dòng khóa ngoại.'],
+['tip','Chép câu 3 sang câu 4, câu 5','Page_Load của MasterPage chép sang trang sản phẩm, đổi tên bảng và thêm 1 câu if. Dòng GetData chép xuống làm câu 5. Label đã gắn Eval thì Ctrl+C, Ctrl+V ra Label mới rồi sửa Eval.'],
+['tip','Để VS gõ hộ','try rồi Tab Tab ra khối try-catch; if Tab Tab ra khối if; gõ vài chữ rồi Tab để VS điền tên. Bấm đúp LinkButton/Button trong Design là có sẵn hàm Click.'],
+['tip','Làm theo thứ tự 1, 2, 3, 5, 4','Câu 5 nằm chung file với câu 3, làm liền chỉ 3 phút. Câu 4 lâu nhất để cuối, hết giờ vẫn giữ điểm câu 3 và 5.'],
 ['tip','Một hình cho tất cả','Cắt 1 hình sản phẩm có sẵn trong đề bằng Snipping Tool (Win+Shift+S), lưu hinh1.png vào thư mục img, mọi sản phẩm dùng chung. Không lên mạng tải hình: bị cho 0 điểm.'],
 ['info','Đặt trang khởi động một lần','Chuột phải trang sản phẩm › Set As Start Page. Sau mỗi câu nhấn F5 chạy thử để bắt lỗi sớm.'],
 ['info','Ctrl+F5 nhanh hơn F5','Ctrl+F5 chạy không cần debug. Sửa file .aspx thì chỉ cần tải lại trang trên trình duyệt; sửa file .cs thì Ctrl+Shift+B rồi tải lại trang.'],
@@ -177,7 +186,7 @@ const TIPS=[
 $('tips').innerHTML=TIPS.map(([c,t,d])=>`<div class="note ${c}"><b>${esc(t)}</b>${esc(d)}</div>`).join('');
 const kb=s=>s.split(' / ').map(c=>c.split(', ').map(x=>x.split('+').map(k=>`<span class="kbd">${esc(k)}</span>`).join('+')).join(', ')).join(' / ');
 const KEYS=[['Ctrl+Shift+N','Tạo project mới','Bước 0'],['Ctrl+Alt+L','Mở Solution Explorer','Mọi lúc'],['Ctrl+Shift+A','Thêm file mới (Add New Item)','Câu 1, 3, 4'],['Shift+Alt+C','Thêm class','Câu 2'],
-['Ctrl+Shift+E','Chạy câu lệnh SQL trong New Query','Câu 1'],['Ctrl+A, Ctrl+V','Chọn hết rồi dán đè','Mọi file code'],['F7 / Shift+F7','Sang file .cs / về file giao diện','Câu 3, 4'],
+['Ctrl+Alt+X','Mở Toolbox để kéo thả','Câu 3, 4, 5'],['F4','Mở khung Properties','Câu 4, 5'],['Ctrl+Shift+E','Chạy câu lệnh SQL trong New Query','Câu 1 (cách dự phòng)'],['Ctrl+A, Ctrl+V','Chọn hết rồi dán đè','Mọi file code'],['F7 / Shift+F7','Sang file .cs / về file giao diện','Câu 3, 4'],
 ['Ctrl+Shift+B','Build, kiểm tra lỗi','Sau mỗi câu'],['F5 / Ctrl+F5','Chạy có debug / chạy nhanh','Câu 3–5'],['Shift+F5','Dừng chạy','Trước khi sửa code'],
 ['Ctrl+.','Sửa nhanh, tự thêm using','Khi bị gạch đỏ'],['Ctrl+K, Ctrl+D','Căn lề cả file','Mọi file'],['Ctrl+Space','Gợi ý code','Khi gõ code'],['Ctrl+Shift+S','Lưu tất cả','Trước khi nộp'],['Win+Shift+S','Chụp một vùng màn hình','Lấy hình ở bước 0']];
 $('keyRows').innerHTML=KEYS.map(([k,a,w])=>`<tr><td>${kb(k)}</td><td>${esc(a)}</td><td>${esc(w)}</td></tr>`).join('');

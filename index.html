@@ -222,6 +222,15 @@ figure.shot figcaption{font-size:13.5px;color:var(--mut);padding:10px 16px 12px;
 .note.bad{background:var(--bad-soft);--nc:var(--bad);--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E")}
 .note.info{background:var(--pri-soft);--nc:var(--pri);--ni:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-5 9 5-9 5-9-5z'/%3E%3Cpath d='M7 11.5V16c3 2 7 2 10 0v-4.5'/%3E%3C/svg%3E")}
 .note.tip>b:first-child{color:var(--ok)}.note.warn>b:first-child{color:var(--warn)}.note.bad>b:first-child{color:var(--bad)}.note.info>b:first-child{color:var(--pri-txt)}
+.mk{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:1px;white-space:nowrap}
+.mk.k{background:var(--ok-soft);color:var(--ok)}.mk.g{background:var(--warn-soft);color:var(--warn)}.mk.c{background:var(--pri-soft);color:var(--pri-txt)}
+.learn{margin:22px 0 8px}.learn>h2{font-size:24px;font-weight:800;margin:0}
+.map td:first-child{white-space:nowrap}.map td,.map th{vertical-align:top}
+.mau{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.m1{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px;min-width:0}
+.m1 b{font-weight:800}.m1 code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px}.m1 span:not([data-n]){color:var(--mut);font-size:13.5px}
+.codebox .vs{color:#7f86ad}.codebox .cp{color:#8cc8ff}.codebox [data-n],.lg .dn{color:#ffd27a;background:rgba(255,210,122,.12);border-radius:3px}
+.legend{font-size:14px;line-height:2;max-width:90ch}.lg{font:12.5px var(--mono);background:var(--code);color:var(--code-ink);padding:2px 8px;border-radius:6px;white-space:nowrap}.lg .vs{color:#7f86ad}.lg .cp{color:#8cc8ff}
 .codebox{margin:14px 0;border-radius:18px;overflow:hidden;background:var(--code);box-shadow:var(--sh)}
 .codehead{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 10px 10px 18px;background:var(--code-head);color:#c9cce6;font-size:13px}
 .codehead .fn{font:600 13px var(--mono);color:#fff}
@@ -517,12 +526,50 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
 <!-- ================= THỰC HÀNH: TỪNG BƯỚC ================= -->
 <section class="view" id="v-tung-buoc">
   <h1 class="vh">Làm từng bước trên Visual Studio 2017</h1>
-  <p class="lead">Làm đúng thứ tự từ trên xuống, giống hệt khi đi thi. Mỗi thao tác có ảnh chụp màn hình thật. Ô code có nút Sao chép: chép xong dán đè vào file là chạy.</p>
+  <p class="lead">Làm đúng thứ tự từ trên xuống, giống hệt khi đi thi. Mỗi thao tác có ảnh thật (phần lớn cắt từ video thầy giải đề) với số khoanh đỏ chỉ chỗ bấm. Nhãn đầu mỗi thao tác cho biết: <span class="mk k">Kéo thả</span> bấm chuột là xong, <span class="mk g">Gõ tay</span> phải thuộc, <span class="mk c">Chép</span> copy từ chỗ đã làm.</p>
   <div class="panel setup">
     <label>Tên project của bạn (HOVATEN_MSV)<input id="projName" autocomplete="off" spellcheck="false" placeholder="NguyenVanA_1234"></label>
     <label>Code đang theo đề<select id="stepDeck"></select></label>
     <span class="small muted" style="padding-bottom:9px">Đổi tên hoặc đề là code tự đổi theo.</span>
   </div>
+  <section class="learn" id="hoc1lan" aria-labelledby="hoc1lan-h">
+    <h2 id="hoc1lan-h">Học 1 lần, làm được mọi đề</h2>
+    <p class="lead" style="margin-top:6px">Đề thi chỉ có một khuôn 5 câu. Đổi từ bán quần áo sang căn hộ hay điện thoại thì chỉ đổi <b>tên 2 bảng và vài tên cột</b>. Ví dụ dưới đây theo đề <b>Căn hộ – tầng</b> (TANG, CANHO). Muốn xem theo đề khác thì đổi ở ô "Code đang theo đề" phía trên, mọi tên trong bài tự đổi theo.</p>
+<p class="legend">Cách đọc ô code: <span class="lg"><span class="vs">chữ mờ</span></span> VS tạo sẵn hoặc tự sinh khi kéo thả, không phải gõ · <span class="lg">chữ sáng</span> phải học và gõ tay · <span class="lg"><span class="cp">chữ xanh</span></span> chép từ chỗ đã làm · <span class="lg"><span class="dn">chữ vàng</span></span> đổi theo đề. File hoàn chỉnh nằm trong mục "So bài" (đóng sẵn), chỉ để so sau khi tự làm.</p>
+    <div class="tbl scroll"><table class="stack map">
+      <thead><tr><th>Câu</th><th>Kéo thả, bấm chuột (không gõ code)</th><th>Phải gõ tay</th><th>Đề nào cũng y hệt</th><th>Đổi theo đề</th></tr></thead>
+      <tbody>
+        <tr><td><b>1</b> CSDL</td><td>Tạo file mdf, gõ tên cột vào lưới, chọn kiểu dữ liệu trong danh sách, thêm khóa ngoại, nhập dữ liệu thẳng vào lưới</td><td>Không có dòng code nào (chỉ sửa 1 dòng khóa ngoại)</td><td>Các bước bấm</td><td>Tên bảng, tên cột, dữ liệu</td></tr>
+        <tr><td><b>2</b> Lớp xuly</td><td>Add Class; chép chuỗi kết nối từ khung Properties</td><td>3 hàm, khoảng 25 dòng</td><td>Cả file, chỉ khác dòng namespace</td><td>Không đổi gì</td></tr>
+        <tr><td><b>3</b> MasterPage</td><td>Kéo DataList, kéo LinkButton, gắn dữ liệu bằng hộp thoại DataBindings, bấm đúp để VS tự tạo hàm; ContentPlaceHolder có sẵn</td><td>Khung 3 cột (style + 4 thẻ div), Page_Load 6 dòng, hàm bấm 3 dòng</td><td>Khung 3 cột, cấu trúc code</td><td>Tên bảng cha, cột tên, cột mã</td></tr>
+        <tr><td><b>4</b> Trang sản phẩm</td><td>Kéo DataList, Image, Label; gắn hình và tên bằng hộp thoại DataBindings</td><td>Dòng giá, nút, RepeatColumns="4"; Page_Load chép từ câu 3 rồi thêm 1 câu if</td><td>Cấu trúc code</td><td>Tên bảng con, cột hình, cột tên, cột giá</td></tr>
+        <tr><td><b>5</b> Thống kê</td><td>Kéo Label vào cột phải, đổi ID</td><td>2 dòng</td><td>2 dòng này</td><td>COUNT hay SUM, tên bảng</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sec" style="margin-top:28px">Chỉ cần thuộc 5 mẫu này</h3>
+    <p style="max-width:80ch;margin-top:0">Mọi thứ khác đều bấm chuột. Học thuộc 5 mẫu dưới đây (đọc to, chép ra giấy 3 lần) là đủ làm cả 5 câu cho mọi đề.</p>
+    <div class="mau">
+      <div class="m1"><b>1. Lớp xuly: Mở, Đóng, Lấy</b><span>connect() mở, close_connect() đóng, GetData(q) lấy bảng. Câu 2, 1.5 điểm.</span></div>
+      <div class="m1"><b>2. Đổ dữ liệu: 2 dòng</b><code>DataList1.DataSource = kn.GetData(q);</code><code>DataList1.DataBind();</code><span>Dùng ở câu 3 và câu 4.</span></div>
+      <div class="m1"><b>3. Gửi mã sang trang khác: 2 dòng</b><code>Context.Items["ma"] = ((LinkButton)sender).CommandArgument;</code><code>Server.Transfer("<span data-n="page">SanPham</span>.aspx");</code></div>
+      <div class="m1"><b>4. Gắn cột vào ô: Eval</b><code>Eval("<span data-n="C.n">TenCanHo</span>")</code><code>"~/img/" + Eval("<span data-n="C.img">HinhAnh</span>")</code><span>Gõ trong hộp thoại DataBindings.</span></div>
+      <div class="m1"><b>5. Thống kê: 2 dòng</b><code>DataTable dt = kn.GetData("SELECT COUNT(*) FROM <span data-n="C.t">CANHO</span>");</code><code>lblTong.Text = dt.Rows[0][0].ToString();</code></div>
+    </div>
+
+    <h3 class="sec" style="margin-top:28px">Mẹo tiết kiệm thời gian</h3>
+    <div class="tips">
+      <div class="note tip"><b>Chép từ câu này sang câu kia</b>Page_Load của câu 3 chép nguyên sang trang câu 4, chỉ đổi tên bảng và thêm 1 câu if. Dòng <code>kn.GetData(…)</code> của câu 3 chép xuống làm câu 5. Câu 4 kéo Label đầu tiên xong thì Ctrl+C, Ctrl+V ra Label thứ hai, chỉ sửa Eval.</div>
+      <div class="note tip"><b>Không gõ INSERT</b>Nhập dữ liệu thẳng vào lưới Show Table Data: gõ ô, nhấn Tab sang ô kế, Enter xuống dòng. Bảng cha 4 dòng, bảng con 4–6 dòng là đủ.</div>
+      <div class="note tip"><b>Để VS gõ hộ</b>Gõ <code>try</code> rồi nhấn Tab 2 lần là ra sẵn khối try-catch; <code>if</code> Tab Tab ra khối if. Gõ 3–4 chữ đầu rồi nhấn Tab để VS điền nốt tên (DataSource, DataBind, GetData…). Chữ bị gạch đỏ: đặt con trỏ vào, nhấn Ctrl+. chọn dòng using.</div>
+      <div class="note tip"><b>Bấm đúp để có hàm</b>Bấm đúp vào LinkButton hay Button trong Design là VS tự tạo hàm <code>LinkButton1_Click</code> và tự gắn OnClick, khỏi gõ dòng khai báo.</div>
+      <div class="note info"><b>Thứ tự làm để chắc điểm</b>Câu 1 → 2 → 3 → <b>5</b> → 4. Câu 5 nằm chung file với câu 3, làm liền chỉ mất 3 phút. Câu 4 lâu nhất để cuối, kẹt giờ vẫn giữ được điểm câu 3 và 5.</div>
+      <div class="note info"><b>Chạy thử sau mỗi câu</b>Câu 3 xong là nhấn Ctrl+F5 xem cột trái có tên tầng chưa. Lỗi sớm sửa sớm, đừng dồn tới cuối.</div>
+      <div class="note warn"><b>Không cần đẹp</b>Giống bố cục mẫu là đủ điểm. Đừng mất thời gian chỉnh CSS khi chưa xong 5 câu.</div>
+      <div class="note warn"><b>Gặp đề lạ</b>Đọc đề, gạch chân: bảng cha, bảng con, cột tên, cột giá, cột hình, câu 5 đếm hay tính tổng. Có đủ 6 thứ đó là làm theo đúng các bước bên dưới.</div>
+    </div>
+  </section>
+
   <nav class="stepnav" id="stepnav" aria-label="Các bước">
     <a href="#tung-buoc" data-go="b0">Bước 0 · Project</a><a href="#tung-buoc" data-go="b1">Câu 1 · CSDL</a><a href="#tung-buoc" data-go="b2">Câu 2 · Lớp kết nối</a><a href="#tung-buoc" data-go="b3">Câu 3 · MasterPage</a><a href="#tung-buoc" data-go="b4">Câu 4 · Trang sản phẩm</a><a href="#tung-buoc" data-go="b5">Câu 5 · Thống kê</a><a href="#tung-buoc" data-go="b6">Kiểm tra, nộp bài</a>
   </nav>
@@ -553,95 +600,223 @@ dialog#lb img{display:block;max-width:96vw;max-height:94vh;border-radius:16px}
   </article>
 
   <article class="step" id="b1">
-    <div class="step-h"><div><h2><span class="badge">Câu 1</span>Tạo CSDL, khóa ngoại, nhập dữ liệu</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">15 phút</span></div></div><button class="donebtn" data-done="b1">Đánh dấu đã xong</button></div>
-    <p class="goal">Kết quả cần có: file <code>Database1.mdf</code> trong App_Data, 2 bảng <code data-n="P.t">DANHMUC</code> và <code data-n="C.t">MATHANG</code> nối bằng khóa ngoại, mỗi bảng có dữ liệu.</p>
+    <div class="step-h"><div><h2><span class="badge">Câu 1</span>Tạo CSDL bằng lưới, nhập dữ liệu trực tiếp</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">15 phút</span><span class="pill">Toàn bộ bấm chuột</span></div></div><button class="donebtn" data-done="b1">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code>Database1.mdf</code> trong App_Data, 2 bảng <code data-n="P.t">TANG</code> và <code data-n="C.t">CANHO</code> nối bằng khóa ngoại <code data-n="P.k">MaTang</code>, mỗi bảng có vài dòng dữ liệu. Cả câu này <b>không phải gõ code</b>: tên cột gõ vào lưới, kiểu dữ liệu chọn trong danh sách, dữ liệu gõ thẳng vào bảng.</p>
     <ol class="acts">
-      <li>Bắt đầu câu 1. Các bạn chuột phải tên project (số 1) › <span class="ui">Add</span> (số 2) › <span class="ui">New Item…</span> (số 3). Phím tắt: <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">A</span>.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>Hộp thoại Add New Item. Mẹo của thầy: khỏi tìm trong cây bên trái, gõ <code>sql</code> vào ô tìm kiếm góc phải (số 1). Bấm <span class="ui">SQL Server Database</span> (số 2). Ô Name (số 3) gõ <code>Database1.mdf</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-db.jpg" alt="Add New Item: tìm sql, chọn SQL Server Database, ô Name, nút Add" loading="lazy" width="1180" height="810"><figcaption>Gõ sql → SQL Server Database → đặt tên → Add.</figcaption></figure></li>
-      <li>VS hỏi có muốn để file vào thư mục App_Data không: bấm <span class="ui">Yes</span> (số 5). File <code>Database1.mdf</code> sẽ nằm trong App_Data.<figure class="shot md"><img src="img/b/db-yes.jpg" alt="Hộp thoại hỏi đặt file mdf vào App_Data, khoanh nút Yes" loading="lazy" width="560" height="250"><figcaption>Luôn bấm Yes.</figcaption></figure></li>
-      <li>Mở thư mục App_Data, <b>bấm đúp</b> vào <code>Database1.mdf</code> (số 1). Khung <span class="ui">Server Explorer</span> hiện ra bên trái (khung khoanh đỏ), trong đó có Database1.mdf với các thư mục Tables, Views…<figure class="shot"><img src="img/b/server-explorer-open.jpg" alt="Bấm đúp Database1.mdf, khung Server Explorer mở bên trái" loading="lazy" width="935" height="780"><figcaption>Bấm đúp mdf → Server Explorer mở bên trái. Chụp trên máy thật.</figcaption></figure></li>
-      <li>Trong Server Explorer bấm mũi tên mở <code>Database1.mdf</code>. <b>Chuột phải</b> vào <span class="ui">Tables</span> (hoặc tên một bảng có sẵn, số 1) › <span class="ui">Add New Table</span> (số 2).<figure class="shot md"><img src="img/b/add-new-table.jpg" alt="Menu chuột phải trong Server Explorer, khoanh Add New Table" loading="lazy" width="700" height="520"><figcaption>Chuột phải › Add New Table (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>Khung thiết kế bảng mở ra. Nửa dưới là khung <span class="ui">T-SQL</span> (số 1): bấm vào đó, <span class="kbd">Ctrl</span>+<span class="kbd">A</span> để chọn hết, dán đè đoạn code bảng cha dưới đây. Sau đó bấm nút <span class="ui">Update</span> ở góc trên bên trái (số 2).<figure class="shot"><img src="img/b/tsql.jpg" alt="Khung thiết kế bảng: khung T-SQL ở dưới và nút Update ở trên" loading="lazy" width="1200" height="797"><figcaption>Dán code vào khung T-SQL (1) rồi bấm Update (2).</figcaption></figure><div data-code="sqlP"></div></li>
-      <li>Hộp thoại Preview Database Updates hiện ra: bấm <span class="ui">Update Database</span> (số 3). Khung Data Tools Operations phía dưới báo <i>Update completed</i> là bảng đã được tạo.<figure class="shot"><img src="img/b/update-db.jpg" alt="Hộp thoại Preview Database Updates, khoanh nút Update Database và dòng khóa ngoại" loading="lazy" width="1200" height="797"><figcaption>Update Database. Dòng khoanh đỏ ở dưới chính là khóa ngoại của bảng con.</figcaption></figure></li>
-      <li>Làm lại 3 thao tác vừa rồi (Add New Table › dán › Update › Update Database) với code bảng con. Dòng <code>CONSTRAINT … FOREIGN KEY … REFERENCES</code> là khóa ngoại, chấm điểm nhìn dòng này.<div data-code="sqlC"></div><figure class="shot"><img src="img/khoa-ngoai.jpg" alt="Khung T-SQL có dòng CONSTRAINT FOREIGN KEY" loading="lazy" width="1280" height="682"><figcaption>Khung T-SQL của bảng con sau khi dán, có dòng khóa ngoại (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>Trong Server Explorer bấm nút <span class="ui">Refresh</span> (mũi tên vòng tròn, số 1). Mở <span class="ui">Tables</span> (số 2) thấy đủ 2 bảng và các cột là đúng.<figure class="shot md"><img src="img/b/se-refresh.jpg" alt="Server Explorer: nút Refresh và 2 bảng với các cột" loading="lazy" width="600" height="500"><figcaption>Refresh rồi kiểm tra đủ 2 bảng. Chụp trên máy thật.</figcaption></figure></li>
-      <li>Nhập dữ liệu nhanh: <b>chuột phải</b> <code>Database1.mdf</code> (số 1) › <span class="ui">New Query</span> (số 2).<figure class="shot md"><img src="img/b/new-query.jpg" alt="Chuột phải Database1.mdf, khoanh New Query" loading="lazy" width="700" height="520"><figcaption>Chuột phải mdf › New Query (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>Cửa sổ truy vấn mở ra. Dán đoạn INSERT dưới đây vào khung soạn thảo (số 1), bấm nút ▶ <span class="ui">Execute</span> (số 2) hoặc <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">E</span>. Khung kết quả báo "rows affected" là dữ liệu đã vào.<figure class="shot md"><img src="img/b/execute.jpg" alt="Cửa sổ SQLQuery: khung soạn thảo và nút Execute" loading="lazy" width="600" height="320"><figcaption>Dán code (1) → Execute (2).</figcaption></figure><div data-code="ins"></div></li>
-      <li>Kiểm tra: chuột phải từng bảng (số 1) › <span class="ui">Show Table Data</span> (số 2). Bảng dữ liệu mở ra giống ảnh thứ hai. Cũng có thể gõ tay thẳng vào lưới này, nhập bảng cha trước rồi mới tới bảng con.<div class="figs"><figure class="shot"><img src="img/b/show-data.jpg" alt="Menu chuột phải, khoanh Show Table Data" loading="lazy" width="700" height="520"><figcaption>Chuột phải bảng › Show Table Data.</figcaption></figure><figure class="shot"><img src="img/b/table-data.jpg" alt="Lưới dữ liệu bảng danh mục" loading="lazy" width="700" height="300"><figcaption>Dữ liệu bảng cha.</figcaption></figure></div></li>
+      <li><span class="mk k">Bấm chuột</span>Chuột phải tên project (số 1) › <span class="ui">Add</span> (số 2) › <span class="ui">New Item…</span> (số 3). Phím tắt <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">A</span>.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item (ảnh từ video của thầy).</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Gõ <code>sql</code> vào ô tìm kiếm góc phải (số 1), bấm <span class="ui">SQL Server Database</span> (số 2), để tên <code>Database1.mdf</code> (số 3), bấm <span class="ui">Add</span> (số 4). VS hỏi có để vào App_Data không: bấm <span class="ui">Yes</span>.<div class="figs"><figure class="shot"><img src="img/b/add-db.jpg" alt="Add New Item: tìm sql, chọn SQL Server Database, ô Name, nút Add" loading="lazy" width="1180" height="810"><figcaption>Gõ sql → SQL Server Database → Add.</figcaption></figure><figure class="shot"><img src="img/b/db-yes.jpg" alt="Hộp thoại hỏi đặt file mdf vào App_Data, khoanh nút Yes" loading="lazy" width="560" height="250"><figcaption>Luôn bấm Yes.</figcaption></figure></div></li>
+      <li><span class="mk k">Bấm chuột</span>Mở App_Data, <b>bấm đúp</b> <code>Database1.mdf</code>. Khung <span class="ui">Server Explorer</span> hiện bên trái. Bấm mũi tên mở Database1.mdf, <b>chuột phải</b> <span class="ui">Tables</span> (số 1) › <span class="ui">Add New Table</span> (số 2).<div class="figs"><figure class="shot"><img src="img/b/server-explorer-open.jpg" alt="Bấm đúp Database1.mdf, khung Server Explorer mở bên trái" loading="lazy" width="935" height="780"><figcaption>Bấm đúp mdf → Server Explorer mở bên trái.</figcaption></figure><figure class="shot"><img src="img/b/add-new-table.jpg" alt="Menu chuột phải trong Server Explorer, khoanh Add New Table" loading="lazy" width="700" height="520"><figcaption>Chuột phải Tables › Add New Table.</figcaption></figure></div></li>
+      <li><span class="mk k">Gõ vào lưới</span>Khung thiết kế bảng mở ra. Dòng đầu có sẵn <code>Id</code> kiểu <code>int</code> với hình <b>chìa khóa</b> = khóa chính. Bấm vào ô <code>Id</code> (số 1), xóa đi, gõ <code data-n="P.k">MaTang</code>. Bấm ô trống bên dưới, gõ <code data-n="P.n">TenTang</code>, sang cột <span class="ui">Data Type</span> (số 2) chọn <code>nvarchar(50)</code>. Cột <span class="ui">Allow Nulls</span> (số 3) để mặc định.<figure class="shot"><img src="img/t/c1-luoi.jpg" alt="Khung thiết kế bảng: ô Name, Data Type, Allow Nulls, khung T-SQL và nút Update được đánh số" loading="lazy" width="1200" height="690"><figcaption>Gõ tên cột vào lưới (1), chọn kiểu (2). Khung T-SQL bên dưới (4) tự viết code theo lưới.</figcaption></figure></li>
+      <li><span class="mk g">Sửa 1 chữ</span>Đặt tên bảng: nhìn khung <span class="ui">T-SQL</span> bên dưới (số 4), dòng đầu ghi <code>CREATE TABLE [dbo].[Table]</code>. Sửa chữ <code>Table</code> thành <code data-n="P.t">TANG</code>. Bấm <span class="ui">Update</span> góc trên trái (số 5), hộp thoại hiện ra thì đợi nút <span class="ui">Update Database</span> sáng lên rồi bấm.<figure class="shot"><img src="img/t/c1-update.jpg" alt="Hộp thoại Preview Database Updates, khoanh nút Update Database" loading="lazy" width="1200" height="690"><figcaption>Dòng có chìa khóa là khóa chính (1). Bấm Update Database (2), khung dưới báo Update completed là xong bảng cha.</figcaption></figure></li>
+      <li><span class="mk k">Gõ vào lưới</span>Bảng con: lại chuột phải Tables › Add New Table. Gõ lần lượt các cột theo bảng dưới (dòng đầu sửa <code>Id</code> thành khóa chính). Ô Data Type bấm mũi tên chọn trong danh sách (số 2), hoặc gõ thẳng chữ vào. Sửa <code>[Table]</code> thành <code data-n="C.t">CANHO</code> rồi <span class="ui">Update</span> › <span class="ui">Update Database</span>.<div id="colTbl"></div><figure class="shot"><img src="img/t/c1-kieu.jpg" alt="Lưới thiết kế bảng con, danh sách kiểu dữ liệu đang mở, chọn money" loading="lazy" width="1200" height="690"><figcaption>Thầy gõ tên cột (1), bấm mũi tên chọn kiểu money cho cột giá (2).</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Tạo khóa ngoại (bước chấm điểm nhìn kỹ nhất). Vẫn ở khung thiết kế bảng con, nhìn khung bên phải: <b>chuột phải</b> chữ <span class="ui">Foreign Keys</span> (số 2) › <span class="ui">Add New Foreign Key</span>. Một khóa tên <code>FK_<span data-n="C.t">CANHO</span>_ToTable</code> hiện ra (số 3).<div class="figs"><figure class="shot"><img src="img/t/c1-fk-menu.jpg" alt="Lưới bảng con có cột khóa ngoại và chữ Foreign Keys bên phải được khoanh" loading="lazy" width="1200" height="690"><figcaption>Cột khóa ngoại (1) đã có trong lưới. Chuột phải Foreign Keys (2).</figcaption></figure><figure class="shot"><img src="img/t/c1-fk-tao.jpg" alt="Khóa FK_MatHang_ToTable vừa tạo hiện bên phải" loading="lazy" width="1200" height="690"><figcaption>Khóa mới hiện ra (3).</figcaption></figure></div></li>
+      <li><span class="mk g">Sửa 3 chữ</span>Khung T-SQL vừa có thêm dòng <code>CONSTRAINT … FOREIGN KEY ([Column]) REFERENCES [ToTable]([ToTableColumn])</code>. Sửa 3 chữ trong ngoặc vuông cho giống dòng dưới đây (số 4), rồi <span class="ui">Update</span> (số 5) › <span class="ui">Update Database</span>.<div class="codebox"><div class="codehead"><span><span class="fn">Dòng khóa ngoại sau khi sửa</span><span class="how">Chỉ sửa 3 chữ trong [ ]</span></span><button data-copy>Sao chép</button></div><pre><code>CONSTRAINT [FK_<span data-n="C.t">CANHO</span>_ToTable] FOREIGN KEY ([<span data-n="P.k">MaTang</span>]) REFERENCES [<span data-n="P.t">TANG</span>]([<span data-n="P.k">MaTang</span>])</code></pre></div><figure class="shot"><img src="img/t/c1-fk-sql.jpg" alt="Khung T-SQL có dòng CONSTRAINT FOREIGN KEY đã sửa xong" loading="lazy" width="1200" height="690"><figcaption>Dòng khóa ngoại thầy sửa xong (4): cột MaDM của bảng con trỏ sang MaDM của bảng DanhMuc.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Bấm nút <span class="ui">Refresh</span> (mũi tên vòng tròn) trên Server Explorer. Mở Tables thấy đủ 2 bảng là đúng.<figure class="shot md"><img src="img/b/se-refresh.jpg" alt="Server Explorer: nút Refresh và 2 bảng với các cột" loading="lazy" width="600" height="500"><figcaption>Refresh rồi kiểm tra đủ 2 bảng.</figcaption></figure></li>
+      <li><span class="mk k">Gõ vào bảng</span>Nhập dữ liệu, <b>bảng cha trước</b>. Chuột phải bảng <code data-n="P.t">TANG</code> (số 1) › <span class="ui">Show Table Data</span> (số 2).<figure class="shot md"><img src="img/t/c1-show-data.jpg" alt="Menu chuột phải trên bảng, khoanh Show Table Data" loading="lazy" width="1000" height="520"><figcaption>Chuột phải bảng › Show Table Data.</figcaption></figure></li>
+      <li><span class="mk k">Gõ vào bảng</span>Một lưới giống Excel mở ra. Bấm vào ô <code>NULL</code> đầu tiên, gõ mã, nhấn <span class="kbd">Tab</span> sang ô tên, gõ tên, nhấn <span class="kbd">Enter</span> xuống dòng. Dấu chấm than đỏ nghĩa là dòng chưa lưu, bấm sang dòng khác là tự lưu. Gõ đúng các tên trong hình mẫu của đề.<figure class="shot md"><img src="img/t/c1-nhap-cha.jpg" alt="Lưới dữ liệu bảng cha với 4 dòng vừa gõ" loading="lazy" width="900" height="300"><figcaption>Thầy gõ 4 danh mục (1), dòng NULL cuối (2) là chỗ gõ dòng mới.</figcaption></figure><div id="rowTbl"></div></li>
+      <li><span class="mk k">Gõ vào bảng</span>Làm giống vậy với bảng <code data-n="C.t">CANHO</code>. Cột hình (số 1) dòng nào cũng gõ <code>hinh1.png</code> (gõ 1 lần, Ctrl+C rồi Ctrl+V xuống các dòng dưới). Cột <code data-n="P.k">MaTang</code> (số 2) chỉ được gõ số <b>đã có</b> ở bảng cha, gõ số lạ là báo lỗi khóa ngoại.<figure class="shot"><img src="img/t/c1-nhap-con.jpg" alt="Lưới dữ liệu bảng con: cột hình và cột mã danh mục được khoanh" loading="lazy" width="1000" height="300"><figcaption>Bảng con của thầy: cột hình (1), cột khóa ngoại (2).</figcaption></figure></li>
     </ol>
-    <div class="note tip"><b>Cách nhanh nhất</b>Mở <span class="ui">New Query</span> một lần, dán lần lượt code bảng cha, bảng con và đoạn INSERT rồi Execute một lần là xong cả câu 1. Khung thiết kế bảng báo lỗi hoặc treo thì dùng cách này.</div>
-    <div class="note warn"><b>Tiếng Việt có dấu</b>Cột chữ dùng <code>NVARCHAR</code>, khi INSERT phải có chữ <code>N</code> trước chuỗi: <code>N'Áo thể thao'</code>. Thiếu chữ N thì dấu biến thành dấu hỏi.</div>
-    <div class="note info"><b>Nhập đúng như hình của đề</b>Các mục trong hình mẫu của đề (Áo thể thao, Quần thể thao…) chính là dữ liệu bảng cha. Nhập y như vậy để chạy lên giống đề.</div>
+    <div class="note warn"><b>Ảnh của thầy là đề thể thao</b>Trong ảnh thầy đặt bảng DanhMuc, MatHang, cột MaDM. Đề căn hộ thì thay bằng <code data-n="P.t">TANG</code>, <code data-n="C.t">CANHO</code>, <code data-n="P.k">MaTang</code>. Các bước bấm giống hệt.</div>
+    <div class="note bad"><b>Lỗi hay gặp</b>Nhập bảng con trước bảng cha: báo lỗi FOREIGN KEY. Quên sửa <code>[Table]</code> nên bảng tên là Table. Cột tiếng Việt chọn <code>nchar</code> hay <code>varchar</code> thì dấu biến thành dấu hỏi, phải chọn <code>nvarchar</code>.</div>
+    <details><summary>Cách dự phòng: dán code tạo bảng và INSERT (khi khung lưới bị treo)</summary><div>
+      <p>Chuột phải Database1.mdf › New Query, dán lần lượt 3 đoạn dưới rồi bấm ▶ Execute. Trong phòng thi không có mạng để chép, nên chỉ dùng khi đã thuộc.</p>
+      <div data-code="sqlP"></div><div data-code="sqlC"></div><div data-code="ins"></div>
+    </div></details>
   </article>
 
   <article class="step" id="b2">
-    <div class="step-h"><div><h2><span class="badge">Câu 2</span>Lớp kết nối dùng chung xuly</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">10 phút</span></div></div><button class="donebtn" data-done="b2">Đánh dấu đã xong</button></div>
-    <p class="goal">Kết quả cần có: file <code>xuly.cs</code> có đúng 3 hàm <code>connect()</code>, <code>close_connect()</code>, <code>GetData()</code>, build không lỗi.</p>
+    <div class="step-h"><div><h2><span class="badge">Câu 2</span>Lớp kết nối dùng chung xuly</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">10 phút</span><span class="pill w">Phải gõ tay</span></div></div><button class="donebtn" data-done="b2">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code>xuly.cs</code> có đúng 3 hàm <code>connect()</code>, <code>close_connect()</code>, <code>GetData()</code>, build không lỗi. File này <b>giống hệt ở mọi đề</b>, chỉ khác dòng <code>namespace</code> (VS tự điền).</p>
     <ol class="acts">
-      <li>Sang câu 2. Bấm chọn tên project trong Solution Explorer (số 1), mở menu <span class="ui">Project</span> (số 2) › <span class="ui">Add Class…</span> (số 3). Hoặc nhấn <span class="kbd">Shift</span>+<span class="kbd">Alt</span>+<span class="kbd">C</span>, hoặc chuột phải project › Add › Class.<figure class="shot md"><img src="img/b/project-menu-class.jpg" alt="Menu Project, Add Class" loading="lazy" width="940" height="500"><figcaption>Project › Add Class. Chụp trên máy thật.</figcaption></figure></li>
-      <li>Hộp thoại mở sẵn mục <span class="ui">Class</span> (số 1). Ô <span class="ui">Name</span> (số 2) xóa chữ <code>Class1.cs</code>, gõ <code>xuly.cs</code>. Bấm <span class="ui">Add</span> (số 3).<figure class="shot md"><img src="img/b/add-class.jpg" alt="Add New Item: Class, ô Name, nút Add" loading="lazy" width="895" height="612"><figcaption>Class → đổi tên xuly.cs → Add.</figcaption></figure></li>
-      <li>File <code>xuly.cs</code> tự mở ra. Bấm chuột vào trong file, <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<div data-code="xuly"></div><figure class="shot"><img src="img/lop-xuly.jpg" alt="File xuly.cs với 3 hàm connect, close_connect, GetData" loading="lazy" width="1280" height="682"><figcaption>Lớp xuly của thầy trên lớp: đúng 3 hàm.</figcaption></figure></li>
-      <li>Build thử: mở menu <span class="ui">Build</span> (số 1) › <span class="ui">Build Solution</span> (số 2), hoặc <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>.<figure class="shot md"><img src="img/b/build-menu.jpg" alt="Menu Build, khoanh Build Solution" loading="lazy" width="940" height="360"><figcaption>Build › Build Solution.</figcaption></figure></li>
-      <li>Nhìn khung <span class="ui">Output</span> ở dưới cùng. Dòng cuối ghi <i>Build: 1 succeeded, 0 failed</i> là đạt. Ghi "failed" thì đọc khung Error List, thường do dán thiếu hoặc sai tên.<figure class="shot md"><img src="img/b/build-ok.jpg" alt="Khung Output: Build 1 succeeded, 0 failed" loading="lazy" width="932" height="772"><figcaption>Dòng khoanh đỏ: 1 succeeded, 0 failed.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Bấm chọn tên project (số 1), mở menu <span class="ui">Project</span> (số 2) › <span class="ui">Add Class…</span> (số 3). Hoặc <span class="kbd">Shift</span>+<span class="kbd">Alt</span>+<span class="kbd">C</span>.<figure class="shot md"><img src="img/b/project-menu-class.jpg" alt="Menu Project, Add Class" loading="lazy" width="940" height="500"><figcaption>Project › Add Class.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Ô <span class="ui">Name</span> (số 2) gõ <code>xuly.cs</code>, bấm <span class="ui">Add</span> (số 3).<figure class="shot md"><img src="img/b/add-class.jpg" alt="Add New Item: Class, ô Name, nút Add" loading="lazy" width="895" height="612"><figcaption>Class → đổi tên xuly.cs → Add.</figcaption></figure></li>
+      <li><span class="mk g">Gõ tay</span>VS đã tạo sẵn <code>using</code>, <code>namespace</code>, <code>public class xuly { }</code>. Các bạn chỉ gõ phần bên trong cặp ngoặc của class, theo thứ tự <b>Mở, Đóng, Lấy</b>. Code đầy đủ ở dưới để so khi luyện.<div class="codebox"><div class="codehead"><span><span class="fn">xuly.cs</span><span class="how">Chữ mờ VS tạo sẵn khi Add Class, chữ xanh chép từ Properties</span></span><button data-copy>Sao chép</button></div><pre><code><span class="vs">using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;</span>
+using System.Data;
+using System.Data.SqlClient;
+
+<span class="vs">namespace <span data-n="proj">NguyenVanA_1234</span>
+{
+    public class xuly
+    {</span>
+        SqlConnection con;
+
+        // 1. Mở kết nối (0.5 điểm)
+        private void connect()
+        {
+            con = new SqlConnection(@"<span class="cp">Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\Database1.mdf;Integrated Security=True</span>");
+            con.Open();
+        }
+
+        // 2. Đóng kết nối (0.5 điểm)
+        private void close_connect()
+        {
+            if (con.State == ConnectionState.Open)
+                con.Close();
+        }
+
+        // 3. Lấy dữ liệu: đưa câu SQL vào, trả về bảng (0.5 điểm)
+        public DataTable GetData(string q)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                connect();
+                SqlDataAdapter da = new SqlDataAdapter(q, con);
+                da.Fill(dt);
+            }
+            catch (Exception)
+            {
+                dt = null;
+            }
+            finally
+            {
+                close_connect();
+            }
+            return dt;
+        }
+<span class="vs">    }
+}</span></code></pre></div><figure class="shot"><img src="img/lop-xuly.jpg" alt="File xuly.cs với 3 hàm connect, close_connect, GetData" loading="lazy" width="1280" height="682"><figcaption>Lớp xuly của thầy trên lớp: đúng 3 hàm.</figcaption></figure></li>
+      <li><span class="mk c">Chép, khỏi gõ</span>Chuỗi kết nối dài, đừng gõ: bấm <code>Database1.mdf</code> trong Server Explorer (số 1), khung <span class="ui">Properties</span> góc phải dưới có dòng <span class="ui">Connection String</span> (số 2): bấm vào, Ctrl+A, Ctrl+C, dán vào giữa <code>@"…"</code>.<figure class="shot"><img src="img/b/conn-string.jpg" alt="Server Explorer chọn Database1.mdf, khung Properties có dòng Connection String" loading="lazy" width="935" height="780"><figcaption>Chép Connection String từ khung Properties.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Build: <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>. Khung Output báo <i>1 succeeded, 0 failed</i> là đạt.<figure class="shot md"><img src="img/b/build-ok.jpg" alt="Khung Output: Build 1 succeeded, 0 failed" loading="lazy" width="932" height="772"><figcaption>Dòng khoanh đỏ: 1 succeeded, 0 failed.</figcaption></figure></li>
     </ol>
-    <div class="note info"><b>Hiểu code để trả lời khi thầy hỏi (mỗi hàm 0.5 điểm)</b><code>con</code> giữ kết nối, chuỗi <code>|DataDirectory|\Database1.mdf</code> tự trỏ vào App_Data. <code>connect()</code> tạo SqlConnection và mở. <code>close_connect()</code> đang mở thì đóng. <code>GetData(q)</code> mở kết nối, dùng SqlDataAdapter đổ kết quả câu lệnh <code>q</code> vào DataTable, lỗi thì trả về null, cuối cùng luôn đóng kết nối.</div>
-    <div class="note warn"><b>Chuỗi kết nối</b>Cách thầy làm trên lớp: Server Explorer › chuột phải Database1.mdf › <span class="ui">Properties</span> › copy dòng <span class="ui">Connection String</span> dán vào giữa <code>@"…"</code>. Code ở đây dùng <code>|DataDirectory|</code> nên chép sang máy chấm vẫn chạy. Cả hai cách đều đủ điểm.<figure class="shot" style="margin-top:12px"><img src="img/b/conn-string.jpg" alt="Server Explorer chọn Database1.mdf, khung Properties có dòng Connection String" loading="lazy" width="935" height="780"><figcaption>Bấm Database1.mdf trong Server Explorer (1), khung Properties góc phải dưới có dòng Connection String (2).</figcaption></figure></div>
-    <div class="note bad"><b>Đừng dán code AI dài dòng</b>Thầy chấm theo đúng khuôn 3 hàm này. Code lạ mà không giải thích được thì dễ không có điểm.</div>
+    <div class="note tip"><b>Mẹo gõ nhanh câu 2</b>Gõ <code>try</code> rồi Tab Tab ra sẵn khối try-catch, thêm <code>finally</code> bằng tay. Gõ <code>SqlC</code> rồi Tab ra <code>SqlConnection</code>. Chữ <code>SqlConnection</code> bị gạch đỏ thì đặt con trỏ vào, nhấn <span class="kbd">Ctrl</span>+<span class="kbd">.</span> chọn <code>using System.Data.SqlClient;</code>.</div>
+    <div class="note info"><b>Hiểu để trả lời khi thầy hỏi (mỗi hàm 0.5 điểm)</b><code>connect()</code> tạo SqlConnection với chuỗi kết nối rồi Open. <code>close_connect()</code> đang mở thì Close. <code>GetData(q)</code> mở kết nối, dùng SqlDataAdapter đổ kết quả câu lệnh <code>q</code> vào DataTable, lỗi thì trả null, cuối cùng luôn đóng kết nối.</div>
+    <div class="note warn"><b>Thầy chép bài sang máy khác để chấm</b>Chuỗi kết nối nên dùng <code>|DataDirectory|\Database1.mdf</code> thay cho đường dẫn ổ đĩa (như code trên). Chép từ Properties thì sửa phần <code>D:\…\Database1.mdf</code> thành <code>|DataDirectory|\Database1.mdf</code>.</div>
   </article>
 
   <article class="step" id="b3">
-    <div class="step-h"><div><h2><span class="badge">Câu 3</span>MasterPage 3 cột, cột trái lấy danh mục từ CSDL</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b3">Đánh dấu đã xong</button></div>
-    <p class="goal">Kết quả cần có: file <code><span data-n="master">Site1</span>.Master</code> chia 3 cột (trái 22%, giữa 50%, phải 22%), cột trái là danh sách danh mục bấm được.</p>
+    <div class="step-h"><div><h2><span class="badge">Câu 3</span>MasterPage 3 cột, cột trái lấy <span data-n="P.title">DANH SÁCH TẦNG</span> từ CSDL</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b3">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: file <code><span data-n="master">Site1</span>.Master</code> chia 3 cột; cột trái là danh sách <code data-n="P.n">TenTang</code> lấy từ bảng <code data-n="P.t">TANG</code>, bấm được. Cách làm dưới đây là cách thầy làm trong video giải đề: gõ khung 3 cột, còn lại kéo thả.</p>
     <ol class="acts">
-      <li>Câu 3. Chuột phải tên project (số 1) › <span class="ui">Add</span> (số 2) › <span class="ui">New Item…</span> (số 3), giống lúc tạo database.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item.</figcaption></figure></li>
-      <li>Ô tìm kiếm gõ <code>mast</code> (số 1). Bấm <span class="ui">Web Forms Master Page</span> (số 2), đừng bấm nhầm dòng "Web Form with Master Page" phía trên. Ô Name (số 3) gõ <code><span data-n="master">Site1</span>.Master</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-master.jpg" alt="Add New Item tìm mast, chọn Web Forms Master Page" loading="lazy" width="1180" height="810"><figcaption>Gõ mast → Web Forms Master Page → đặt tên → Add (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>File .Master mở ra ở chế độ <span class="ui">Source</span> (3 nút Design, Split, Source nằm ở đáy khung soạn thảo). <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<div data-code="master"></div><figure class="shot"><img src="img/vs/master.jpg" alt="Site1.Master ở chế độ Source sau khi dán" loading="lazy" width="932" height="772"><figcaption>Sau khi dán: phần style ở trên, khung 3 cột và DataList1 ở dưới.</figcaption></figure></li>
-      <li>Mở file code đi kèm. Trong Solution Explorer bấm mũi tên ▸ cạnh <code><span data-n="master">Site1</span>.Master</code> (số 1), bấm đúp <code><span data-n="master">Site1</span>.Master.cs</code> (số 2). Cách nhanh: đang ở file .Master nhấn <span class="kbd">F7</span>.<figure class="shot sm"><img src="img/b/open-master-cs.jpg" alt="Solution Explorer: mũi tên cạnh Site1.Master và file Site1.Master.cs" loading="lazy" width="332" height="400"><figcaption>Mở ▸ rồi bấm đúp .Master.cs.</figcaption></figure></li>
-      <li><span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè code dưới đây vào <code>.Master.cs</code>.<div data-code="masterCs"></div><figure class="shot"><img src="img/vs/master-cs.jpg" alt="Site1.Master.cs sau khi dán" loading="lazy" width="932" height="772"><figcaption>Page_Load đổ danh mục (câu 3), sự kiện bấm danh mục (câu 4), thống kê (câu 5).</figcaption></figure></li>
-      <li>Nhấn <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span> để build. MasterPage không chạy riêng được, sang câu 4 tạo trang sản phẩm xong mới chạy.<figure class="shot md"><img src="img/b/build-ok.jpg" alt="Khung Output báo build thành công" loading="lazy" width="932" height="772"><figcaption>Vẫn phải thấy 1 succeeded, 0 failed.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Chuột phải project › <span class="ui">Add</span> › <span class="ui">New Item…</span>, gõ <code>mast</code> (số 1), bấm <span class="ui">Web Forms Master Page</span> (số 2), tên <code><span data-n="master">Site1</span>.Master</code> (số 3), <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-master.jpg" alt="Add New Item tìm mast, chọn Web Forms Master Page" loading="lazy" width="1180" height="810"><figcaption>Gõ mast → Web Forms Master Page → Add. Đừng chọn nhầm "Web Form with Master Page".</figcaption></figure></li>
+      <li><span class="mk g">Gõ tay</span>File mở ở chế độ <span class="ui">Source</span> (số 6). Gõ phần style vào trong thẻ <code>&lt;head&gt;</code> (số 1), rồi gõ 4 thẻ div trong <code>&lt;form&gt;</code> (số 2 đến 5). Thẻ <code>ContentPlaceHolder</code> VS tạo sẵn: cắt (Ctrl+X) dán vào div <code>mid</code>. Đoạn này <b>đề nào cũng y hệt</b>, chỉ đổi dòng tiêu đề.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="master">Site1</span>.Master</span><span class="how">Chữ mờ VS có sẵn, chữ sáng phải gõ, chữ vàng đổi theo đề</span></span><button data-copy>Sao chép</button></div><pre><code>&lt;style&gt;
+    .container { display: flex; }
+    .left  { width: 22%; }
+    .mid   { width: 56%; }
+    .right { width: 22%; }
+&lt;/style&gt;
+
+&lt;div class="container"&gt;
+    &lt;div class="left"&gt;
+        &lt;h3&gt;<span data-n="P.title">DANH SÁCH TẦNG</span>&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;div class="mid"&gt;
+<span class="vs">        &lt;asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"&gt;
+        &lt;/asp:ContentPlaceHolder&gt;</span>
+    &lt;/div&gt;
+    &lt;div class="right"&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre></div><figure class="shot"><img src="img/t/c3-div.jpg" alt="Site1.Master ở chế độ Source: style và 4 thẻ div được đánh số" loading="lazy" width="1200" height="833"><figcaption>Thầy gõ xong khung 3 cột. Nút Source (6) ở đáy khung soạn thảo.</figcaption></figure></li>
+      <li><span class="mk k">Kéo thả</span>Bấm nút <span class="ui">Design</span> ở đáy khung soạn thảo. Mở <span class="ui">Toolbox</span> (menu View › Toolbox, hoặc <span class="kbd">Ctrl</span>+<span class="kbd">Alt</span>+<span class="kbd">X</span>), kéo xuống nhóm <span class="ui">Data</span>, nắm <span class="ui">DataList</span> kéo thả vào cột trái, ngay dưới dòng tiêu đề (số 1). Bấm mũi tên nhỏ góc trên phải DataList (số 2) › <span class="ui">Edit Templates</span> (số 3).<figure class="shot"><img src="img/t/c3-tasks.jpg" alt="Chế độ Design: DataList vừa kéo vào, bảng DataList Tasks có Edit Templates" loading="lazy" width="1100" height="910"><figcaption>DataList trong cột trái (1), mũi tên nhỏ (2), Edit Templates (3).</figcaption></figure></li>
+      <li><span class="mk k">Kéo thả</span>Ô <span class="ui">ItemTemplate</span> hiện ra (số 2): đây là khuôn cho <b>một</b> dòng, DataList sẽ lặp cho mọi dòng của bảng. Trong Toolbox nắm <span class="ui">LinkButton</span> (số 1) kéo thả vào ô này.<figure class="shot"><img src="img/t/c3-template.jpg" alt="Toolbox khoanh LinkButton, ô ItemTemplate khoanh đỏ" loading="lazy" width="1100" height="910"><figcaption>Kéo LinkButton (1) thả vào ItemTemplate (2).</figcaption></figure></li>
+      <li><span class="mk k">Hộp thoại</span>Bấm mũi tên nhỏ cạnh LinkButton › <span class="ui">Edit DataBindings…</span> (số 1). Khung trái chọn <span class="ui">Text</span> (số 2), tích <span class="ui">Custom binding</span> (số 3), ô Code expression gõ <code>Eval("<span data-n="P.n">TenTang</span>")</code> (số 4). Chưa bấm OK: ở khung trái chọn tiếp <span class="ui">CommandArgument</span>, Custom binding, gõ <code>Eval("<span data-n="P.k">MaTang</span>")</code>. Giờ mới bấm <span class="ui">OK</span> (số 5).<figure class="shot"><img src="img/t/c3-bind.jpg" alt="Hộp thoại LinkButton1 DataBindings: Text, Custom binding, ô Code expression, OK" loading="lazy" width="1200" height="569"><figcaption>Text = tên để hiện, CommandArgument = mã để gửi sang trang câu 4.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span><b>Bấm đúp</b> vào LinkButton. VS tự mở file <code>.Master.cs</code>, tự tạo hàm <code>LinkButton1_Click</code> và tự gắn <code>OnClick</code> vào thẻ. Quay lại file .Master, bấm mũi tên nhỏ của DataList › <span class="ui">End Template Editing</span>.<figure class="shot"><img src="img/t/c3-click.jpg" alt="LinkButton1 trong ItemTemplate được khoanh" loading="lazy" width="1100" height="910"><figcaption>Bấm đúp LinkButton1 để có sẵn hàm xử lý khi bấm.</figcaption></figure></li>
+      <li><span class="mk g">Gõ tay</span>Trong <code>.Master.cs</code> gõ 1 dòng tạo đối tượng <code>kn</code> phía trên Page_Load (số 1) và phần thân Page_Load (số 2). Gõ <code>this.DataList1.Da</code> thì danh sách gợi ý hiện ra (số 3), chọn rồi nhấn Tab.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="master">Site1</span>.Master.cs</span><span class="how">Chỉ gõ chữ sáng; try Tab Tab ra sẵn khối try-catch</span></span><button data-copy>Sao chép</button></div><pre><code>xuly kn = new xuly();
+
+<span class="vs">protected void Page_Load(object sender, EventArgs e)
+{</span>
+    if (Page.IsPostBack) return;
+    string q = "select * from <span data-n="P.t">TANG</span>";
+    try
+    {
+        this.DataList1.DataSource = kn.GetData(q);
+        this.DataList1.DataBind();
+    }
+    catch (Exception ex)
+    {
+        Response.Write(ex.Message);
+    }
+<span class="vs">}</span></code></pre></div><figure class="shot"><img src="img/t/c3-cs.jpg" alt="Site1.Master.cs: dòng xuly kn, phần thân Page_Load và danh sách gợi ý" loading="lazy" width="1200" height="826"><figcaption>Code thầy gõ trong video (1, 2). Gợi ý của VS (3) giúp khỏi gõ hết chữ.</figcaption></figure></li>
+      <li><span class="mk g">Gõ tay</span>Trong hàm <code>LinkButton1_Click</code> VS vừa tạo (số 1), gõ 2 dòng (số 2): lấy mã tầng từ nút vừa bấm, gửi sang trang câu 4. Trang câu 4 chưa có cũng không sao, làm câu 4 xong là chạy.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="master">Site1</span>.Master.cs</span><span class="how">Hàm do VS tạo khi bấm đúp, chỉ gõ 2 dòng sáng</span></span><button data-copy>Sao chép</button></div><pre><code><span class="vs">protected void LinkButton1_Click(object sender, EventArgs e)
+{</span>
+    Context.Items["ma"] = ((LinkButton)sender).CommandArgument;
+    Server.Transfer("<span data-n="page">SanPham</span>.aspx");
+<span class="vs">}</span></code></pre></div><figure class="shot"><img src="img/t/c3-click-cs.jpg" alt="Hàm LinkButton1_Click và 2 dòng bên trong" loading="lazy" width="1200" height="551"><figcaption>Thầy viết thành 2 bước: lấy mã vào biến madanhmuc rồi đưa vào Context.Items. Gộp 1 dòng như trên cũng được.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Build <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">B</span>. MasterPage không chạy riêng được, làm xong trang câu 4 mới chạy thử.</li>
     </ol>
-    <figure class="shot"><img src="img/vs/design.jpg" alt="Chế độ Design của Site1.Master: 3 cột bị xếp chồng dọc, danh mục hiện chữ Databound" loading="lazy" width="932" height="772"><figcaption>Bấm Design thấy 3 cột xếp chồng và chữ "Databound" là <b>bình thường</b>: trình thiết kế của VS 2017 không vẽ được flex. Chạy F5 mới thấy đúng 3 cột.</figcaption></figure>
-    <div class="note info"><b>Code này làm gì</b><code>.container</code> dùng <code>display:flex</code> chia 3 cột. Trong cột trái, <code>DataList1</code> lặp qua từng dòng bảng cha; mỗi dòng là một <code>LinkButton</code> hiện tên danh mục (<code>Eval</code>) và giữ mã danh mục trong <code>CommandArgument</code>. Page_Load gọi <code>kn.GetData("select * from …")</code> rồi <code>DataBind()</code>.</div>
-    <details><summary>Thầy bắt làm bằng kéo thả? Cách làm trong chế độ Design</summary><div>
-      <p>Kéo DataList từ Toolbox vào cột trái › chuột phải DataList › <span class="ui">Edit Template › Item Templates</span> › kéo LinkButton vào ItemTemplate. Chuột phải LinkButton › <span class="ui">Edit DataBindings</span>: Text chọn Custom binding <code>Eval("TenDM")</code>, CommandArgument là <code>Eval("MaDM")</code>.</p>
-      <div class="figs"><figure class="shot"><img src="img/datalist-template.jpg" alt="DataList Tasks, Edit Templates" loading="lazy"><figcaption>Edit Templates của DataList.</figcaption></figure><figure class="shot"><img src="img/commandargument.jpg" alt="Hộp thoại DataBindings của LinkButton, CommandArgument, Custom binding" loading="lazy"><figcaption>Gán CommandArgument bằng Custom binding.</figcaption></figure></div>
+    <figure class="shot"><img src="img/vs/design.jpg" alt="Chế độ Design của Site1.Master: 3 cột bị xếp chồng dọc, danh mục hiện chữ Databound" loading="lazy" width="932" height="772"><figcaption>Bấm Design thấy 3 cột xếp chồng và chữ "Databound" là <b>bình thường</b>: VS 2017 không vẽ được flex. Chạy mới thấy đúng 3 cột.</figcaption></figure>
+    <details><summary>So bài: toàn bộ file .Master và .Master.cs hoàn chỉnh</summary><div>
+      <p>Đây là kết quả sau khi làm xong câu 3 và câu 5. Dùng để so khi luyện ở nhà.</p>
+      <div data-code="master"></div><div data-code="masterCs"></div>
     </div></details>
-    <div class="note bad"><b>Lỗi hay gặp</b>Báo lỗi <i>Could not load type</i> khi chạy: bấm Build lại (Ctrl+Shift+B) rồi F5; vẫn lỗi thì ở dòng đầu file đổi <code>CodeBehind=</code> thành <code>CodeFile=</code> như thầy dặn. Báo lỗi <code>DataList1_SelectedIndexChanged</code> không tồn tại: do lỡ bấm đúp vào DataList. Xóa thuộc tính <code>OnSelectedIndexChanged="…"</code> trong thẻ DataList là hết.</div>
+    <div class="note bad"><b>Lỗi hay gặp</b>Chạy báo <i>Could not load type</i>: Build lại rồi chạy; vẫn lỗi thì ở dòng đầu file đổi <code>CodeBehind=</code> thành <code>CodeFile=</code>. Báo lỗi <code>DataList1_SelectedIndexChanged</code>: do lỡ bấm đúp vào DataList (không phải LinkButton), xóa thuộc tính <code>OnSelectedIndexChanged="…"</code> trong thẻ DataList.</div>
   </article>
 
   <article class="step" id="b4">
-    <div class="step-h"><div><h2><span class="badge">Câu 4</span>Trang sản phẩm lọc theo danh mục</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b4">Đánh dấu đã xong</button></div>
-    <p class="goal">Kết quả cần có: trang <code><span data-n="page">SanPham</span>.aspx</code> dùng MasterPage, hiện 4 sản phẩm một hàng; bấm danh mục bên trái thì chỉ còn sản phẩm của danh mục đó.</p>
+    <div class="step-h"><div><h2><span class="badge">Câu 4</span>Trang <span data-n="C.t">CANHO</span> lọc theo <span data-n="P.t">TANG</span>, 4 ô một hàng</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">20 phút</span></div></div><button class="donebtn" data-done="b4">Đánh dấu đã xong</button></div>
+    <p class="goal">Kết quả cần có: trang <code><span data-n="page">SanPham</span>.aspx</code> dùng MasterPage, mỗi ô có hình, tên, giá màu đỏ, nút "xem chi tiết", 4 ô một hàng; bấm tầng bên trái thì chỉ còn căn hộ của tầng đó.</p>
     <ol class="acts">
-      <li>Câu 4. Lại chuột phải tên project › <span class="ui">Add</span> › <span class="ui">New Item…</span>.<figure class="shot"><img src="img/b/add-new-item.jpg" alt="Menu chuột phải: Add, New Item" loading="lazy" width="1200" height="804"><figcaption>Chuột phải project › Add › New Item.</figcaption></figure></li>
-      <li>Cây bên trái mở <span class="ui">Web</span> › bấm <span class="ui">Web Forms</span> (số 1). Ở giữa bấm <span class="ui">Web Form with Master Page</span> (số 2), nhớ là <b>with Master Page</b>. Ô Name (số 3) gõ <code><span data-n="page">SanPham</span>.aspx</code>. Bấm <span class="ui">Add</span> (số 4).<figure class="shot"><img src="img/b/add-webform.jpg" alt="Add New Item: Web, Web Forms, Web Form with Master Page" loading="lazy" width="1180" height="810"><figcaption>Web Forms → Web Form with Master Page → đặt tên → Add (ảnh từ video của thầy).</figcaption></figure></li>
-      <li>Hộp thoại <span class="ui">Select a Master Page</span> hiện ra: bấm <code><span data-n="master">Site1</span>.Master</code> ở khung bên phải › <span class="ui">OK</span>.<figure class="shot md"><img src="img/vs/chon-master.jpg" alt="Hộp thoại Select a Master Page, chọn Site1.Master" loading="lazy" width="563" height="403"><figcaption>Chọn MasterPage vừa làm ở câu 3.</figcaption></figure></li>
-      <li>Trang mới chỉ có dòng <code>&lt;%@ Page … %&gt;</code> và 2 thẻ <code>asp:Content</code>. <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè toàn bộ code dưới đây.<figure class="shot"><img src="img/vs/webform-trong.jpg" alt="Trang mới tạo chỉ có dòng Page và 2 thẻ asp:Content" loading="lazy" width="932" height="772"><figcaption>Trang trống vừa tạo, trước khi dán.</figcaption></figure><div data-code="sp"></div><figure class="shot"><img src="img/vs/sanpham.jpg" alt="SanPham.aspx sau khi dán" loading="lazy" width="932" height="772"><figcaption>Sau khi dán. Ảnh chụp bản có trang chi tiết nên nút có thêm CommandArgument và OnClick.</figcaption></figure></li>
-      <li>Nhấn <span class="kbd">F7</span> để mở <code><span data-n="page">SanPham</span>.aspx.cs</code>, <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè.<div data-code="spCs"></div><figure class="shot"><img src="img/vs/sanpham-cs.jpg" alt="SanPham.aspx.cs: Page_Load đọc Context.Items ma" loading="lazy" width="932" height="772"><figcaption>Chưa chọn danh mục thì hiện tất cả, có mã thì lọc theo mã.</figcaption></figure></li>
-      <li>Chạy thử. Bấm vào tab <code><span data-n="page">SanPham</span>.aspx</code> (số 1) để nó là trang đang mở, vào menu <span class="ui">Debug</span> (số 2) › <span class="ui">Start Without Debugging</span> (số 3), hoặc nhấn <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>. Muốn chắc ăn hơn: chuột phải <code><span data-n="page">SanPham</span>.aspx</code> trong Solution Explorer › <span class="ui">Set As Start Page</span>.<figure class="shot md"><img src="img/b/run.jpg" alt="Menu Debug: khoanh tab SanPham.aspx và Start Without Debugging" loading="lazy" width="940" height="620"><figcaption>Đứng ở tab trang sản phẩm → Debug › Start Without Debugging. Chụp trên máy thật.</figcaption></figure></li>
-      <li>Trình duyệt mở trang web. Bấm thử từng danh mục bên trái, sản phẩm phải lọc theo đúng danh mục.<figure class="shot"><img src="img/kq/thethao.jpg" alt="Trang web chạy: danh mục bên trái, 4 sản phẩm mỗi hàng, cột phải thống kê" loading="lazy" width="800" height="374"><figcaption>Kết quả chạy thật: 4 sản phẩm một hàng, giá đỏ có VNĐ.</figcaption></figure></li>
+      <li><span class="mk k">Bấm chuột</span>Add › New Item… › <span class="ui">Web Forms</span> (số 1) › <span class="ui">Web Form with Master Page</span> (số 2), tên <code><span data-n="page">SanPham</span>.aspx</code> (số 3), <span class="ui">Add</span> (số 4). Hộp thoại kế tiếp chọn <code><span data-n="master">Site1</span>.Master</code> › OK.<div class="figs"><figure class="shot"><img src="img/b/add-webform.jpg" alt="Add New Item: Web Forms, Web Form with Master Page" loading="lazy" width="1180" height="810"><figcaption>Web Form with Master Page.</figcaption></figure><figure class="shot"><img src="img/vs/chon-master.jpg" alt="Hộp thoại Select a Master Page, chọn Site1.Master" loading="lazy" width="563" height="403"><figcaption>Chọn MasterPage của câu 3.</figcaption></figure></div></li>
+      <li><span class="mk k">Kéo thả</span>Ở chế độ Source, mở Toolbox › nhóm <span class="ui">Data</span> (số 1), kéo <span class="ui">DataList</span> (số 2) thả vào giữa thẻ <code>&lt;asp:Content ID="Content2" …&gt;</code> và <code>&lt;/asp:Content&gt;</code>. VS tự viết thẻ DataList (số 3).<figure class="shot"><img src="img/t/c4-datalist.jpg" alt="Toolbox nhóm Data, DataList và thẻ DataList vừa thả vào Source" loading="lazy" width="1200" height="840"><figcaption>Kéo DataList (2) thả vào Content2, VS tự sinh thẻ (3).</figcaption></figure></li>
+      <li><span class="mk k">Kéo thả</span>Bấm <span class="ui">Design</span>. Mũi tên nhỏ của DataList › <span class="ui">Edit Templates</span>. Kéo <span class="ui">Image</span> (số 1) thả vào ô ItemTemplate (số 2).<figure class="shot"><img src="img/t/c4-template.jpg" alt="Toolbox khoanh Image, ô ItemTemplate, nút End Template Editing" loading="lazy" width="1100" height="910"><figcaption>Kéo Image (1) vào ItemTemplate (2). Nút End Template Editing (3) dùng khi làm xong.</figcaption></figure></li>
+      <li><span class="mk k">Hộp thoại</span>Mũi tên nhỏ của Image (số 1) › <span class="ui">Edit DataBindings…</span> (số 2). Chọn <span class="ui">ImageUrl</span>, tích Custom binding, gõ <code>"~/img/" + Eval("<span data-n="C.img">HinhAnh</span>")</code>, OK. Muốn hình to bằng nhau: Properties › Width <code>150px</code>, Height <code>150px</code>.<div class="figs"><figure class="shot"><img src="img/t/c4-img-tasks.jpg" alt="Image Tasks, Edit DataBindings" loading="lazy" width="1100" height="910"><figcaption>Mũi tên nhỏ (1) › Edit DataBindings (2).</figcaption></figure><figure class="shot"><img src="img/t/c4-img-bind.jpg" alt="Image1 DataBindings: ImageUrl, Custom binding, ô Code expression có ~/img/ + Eval(Hinh)" loading="lazy" width="1200" height="690"><figcaption>ImageUrl (2) › Custom binding (3) › gõ đường dẫn (4) › OK (5).</figcaption></figure></div></li>
+      <li><span class="mk k">Kéo thả</span>Bấm sau hình, nhấn <span class="kbd">Enter</span> xuống dòng, gõ chữ <code>Tên Căn Hộ: </code>. Kéo <span class="ui">Label</span> (số 1) thả cạnh chữ đó (số 2) › Edit DataBindings › <span class="ui">Text</span> › Custom binding › <code>Eval("<span data-n="C.n">TenCanHo</span>")</code> (số 4) › OK (số 5).<figure class="shot"><img src="img/t/c4-lbl-bind.jpg" alt="Label1 DataBindings: Text, ô Code expression" loading="lazy" width="1200" height="690"><figcaption>Thầy gõ "Tên SP:" rồi kéo Label vào cạnh (2), gắn Text bằng Eval.</figcaption></figure></li>
+      <li><span class="mk g">Gõ tay</span>Bấm nút <span class="ui">Source</span>. Dòng hình và dòng tên VS đã tự viết khi kéo thả (chữ mờ). Phần còn lại gõ thẳng trong Source nhanh hơn kéo, thầy cũng gõ đoạn này: dòng giá màu đỏ, nút xem chi tiết, chữ <code>RepeatColumns="4"</code> để 4 ô một hàng (đề vẽ mấy ô thì gõ số đó), 1 dòng CSS màu đỏ.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="page">SanPham</span>.aspx</span><span class="how">Chữ mờ VS đã viết khi kéo thả, chỉ gõ chữ sáng</span></span><button data-copy>Sao chép</button></div><pre><code><span class="vs">&lt;asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server"&gt;</span>
+    &lt;style&gt; .gia { color: red; } &lt;/style&gt;
+<span class="vs">&lt;/asp:Content&gt;
+&lt;asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server"&gt;
+    &lt;asp:DataList ID="DataList1" runat="server"</span> RepeatColumns="4"<span class="vs">&gt;
+        &lt;ItemTemplate&gt;
+            &lt;asp:Image ID="Image1" runat="server" ImageUrl='&lt;%# "~/img/" + Eval("</span><span data-n="C.img">HinhAnh</span><span class="vs">") %&gt;' /&gt;</span>
+            &lt;br /&gt;
+            Tên Căn Hộ: <span class="vs">&lt;asp:Label ID="Label1" runat="server" Text='&lt;%# Eval("</span><span data-n="C.n">TenCanHo</span><span class="vs">") %&gt;'&gt;&lt;/asp:Label&gt;</span>
+            &lt;br /&gt;
+            Đơn Giá: &lt;span class="gia"&gt;&lt;%# Eval("<span data-n="C.info">DonGia</span>", "{0:0,0}") %&gt; VND&lt;/span&gt;
+            &lt;br /&gt;
+            &lt;asp:Button ID="Button1" runat="server" Text="xem chi tiết" /&gt;
+<span class="vs">        &lt;/ItemTemplate&gt;
+    &lt;/asp:DataList&gt;
+&lt;/asp:Content&gt;</span></code></pre></div><figure class="shot"><img src="img/t/c4-cols.jpg" alt="Source của trang sản phẩm: RepeatColumns=4, Image, Label, giá, Button được đánh số" loading="lazy" width="1200" height="689"><figcaption>Bài của thầy: RepeatColumns (1), hình (2), tên (3), giá trong thẻ span class gia (4), nút (5).</figcaption></figure><p class="small muted" style="margin:10px 0 0">Quên chữ RepeatColumns? Về Design, bấm DataList, khung Properties (F4) có ô RepeatColumns, gõ 4.</p></li>
+      <li><span class="mk c">Chép từ câu 3</span>Nhấn <span class="kbd">F7</span> mở <code><span data-n="page">SanPham</span>.aspx.cs</code>. Sang file <code>.Master.cs</code> copy dòng <code>xuly kn…</code> và cả hàm Page_Load, dán đè Page_Load trống ở đây. Sửa 2 chỗ: tên bảng thành <code data-n="C.t">CANHO</code>, thêm câu if lọc theo mã (phần tô dưới đây).<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="page">SanPham</span>.aspx.cs</span><span class="how">Chữ xanh chép từ câu 3, chữ sáng là phần thêm</span></span><button data-copy>Sao chép</button></div><pre><code><span class="cp">xuly kn = new xuly();</span>
+
+<span class="vs">protected void Page_Load(object sender, EventArgs e)
+{</span>
+<span class="cp">    if (Page.IsPostBack) return;
+    string q = "select * from </span><span data-n="C.t">CANHO</span><span class="cp">";</span>
+    if (Context.Items["ma"] != null)
+        q = "select * from <span data-n="C.t">CANHO</span> where <span data-n="P.k">MaTang</span> = '" + Context.Items["ma"] + "'";
+<span class="cp">    try
+    {
+        this.DataList1.DataSource = kn.GetData(q);
+        this.DataList1.DataBind();
+    }
+    catch (Exception ex)
+    {
+        Response.Write(ex.Message);
+    }</span>
+<span class="vs">}</span></code></pre></div></li>
+      <li><span class="mk k">Bấm chuột</span>Chuột phải <code><span data-n="page">SanPham</span>.aspx</code> trong Solution Explorer › <span class="ui">Set As Start Page</span>, rồi <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>. Bấm thử từng tầng bên trái.<figure class="shot"><img src="img/kq/canho.jpg" alt="Trang web đề căn hộ chạy thật: danh sách tầng bên trái, căn hộ ở giữa, tổng số lượng bên phải" loading="lazy" width="800" height="374"><figcaption>Kết quả chạy thật đề căn hộ.</figcaption></figure></li>
     </ol>
-    <div class="note info"><b>Mã danh mục đi từ đâu tới đâu</b>Bấm LinkButton › <code>CommandArgument</code> chứa mã › <code>Context.Items["ma"]</code> giữ mã › <code>Server.Transfer("<span data-n="page">SanPham</span>.aspx")</code> › trang sản phẩm đọc <code>Context.Items["ma"]</code> và chạy <code>select … where</code>. Tên khóa <code>"ma"</code> và tên trang phải giống hệt ở 2 nơi.</div>
-    <div class="note tip"><b>Mẹo</b><code>RepeatColumns="4"</code> và <code>RepeatDirection="Horizontal"</code> để xếp 4 sản phẩm một hàng (đề vẽ mấy cột thì ghi số đó). Dòng <code>if (Page.IsPostBack) return;</code> giữ cho danh sách không bị nạp lại khi bấm nút.</div>
+    <div class="note info"><b>Mã tầng đi từ đâu tới đâu</b>Bấm LinkButton › <code>CommandArgument</code> chứa mã › <code>Context.Items["ma"]</code> giữ mã › <code>Server.Transfer</code> sang trang câu 4 › Page_Load đọc <code>Context.Items["ma"]</code> và chạy <code>select … where</code>. Chữ <code>"ma"</code> phải giống hệt ở 2 file.</div>
+    <details><summary>So bài: toàn bộ file .aspx và .aspx.cs hoàn chỉnh</summary><div><div data-code="sp"></div><div data-code="spCs"></div></div></details>
     <details><summary>Đề có trang "Xem chi tiết"? Làm thêm phần này</summary><div>
-      <p>Bấm nút Xem chi tiết thì sang trang ChiTiet.aspx hiện thông tin một sản phẩm. Làm theo thứ tự 4 đoạn code dưới đây.</p>
+      <p>Bấm nút xem chi tiết thì sang trang ChiTiet.aspx hiện thông tin một căn hộ. Cách làm giống hệt câu 3 + 4: bấm đúp nút để có hàm, gửi mã bằng Context.Items, trang chi tiết đọc mã và lọc.</p>
       <div data-code="ctBtn"></div><div data-code="ctBtnCs"></div><div data-code="ct"></div><div data-code="ctCs"></div>
     </div></details>
   </article>
 
   <article class="step" id="b5">
-    <div class="step-h"><div><h2><span class="badge">Câu 5</span>Thống kê</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">10 phút</span></div></div><button class="donebtn" data-done="b5">Đánh dấu đã xong</button></div>
+    <div class="step-h"><div><h2><span class="badge">Câu 5</span>Thống kê ở cột phải</h2><div class="pills"><span class="pill p">1.5 điểm</span><span class="pill">5 phút</span><span class="pill">Làm ngay sau câu 3</span></div></div><button class="donebtn" data-done="b5">Đánh dấu đã xong</button></div>
     <p class="goal" id="s5goal"></p>
-    <div class="cols" style="margin-top:16px">
-      <div class="note tip" style="margin:0"><b>Kiểu A: đếm hoặc tính tổng từ CSDL</b>Label <code>lblThongKe</code> ở cột phải (0.5 điểm), thêm 2 dòng vào Page_Load của MasterPage:<br><code>DataTable dt = kn.GetData("SELECT COUNT(*) FROM <span data-n="C.t">MATHANG</span>");</code><br><code>lblThongKe.Text = dt.Rows[0][0].ToString();</code><br>Đếm số dòng dùng <code>COUNT(*)</code>, tổng số lượng dùng <code>SUM(SoLuong)</code>.</div>
-      <div class="note warn" style="margin:0"><b>Kiểu B: đếm lượt truy cập</b>Label <code>lblTruyCap</code> ở cột phải. Trong <code>Global.asax.cs</code>: <code>Application_Start</code> đặt biến đếm bằng 0, <code>Session_Start</code> tăng 1 (mỗi phiên truy cập là 1 lượt). Page_Load của MasterPage gán biến đếm vào Label.</div>
-    </div>
     <ol class="acts">
-      <li>Label và các dòng thống kê đã có sẵn trong code <code><span data-n="master">Site1</span>.Master</code> và <code>.Master.cs</code> bạn dán ở câu 3. Mở lại để chỉ cho thầy: Label ở cột phải, 2 dòng cuối hàm Page_Load.<figure class="shot md"><img src="img/vs/design.jpg" alt="Chế độ Design của MasterPage: cột phải có lblTruyCap và lblThongKe" loading="lazy" width="932" height="772"><figcaption>Bấm Design sẽ thấy 2 Label ở cột phải: [lblTruyCap] và [lblThongKe].</figcaption></figure></li>
-      <li class="s5visit">Đề có đếm lượt truy cập: bấm mũi tên ▸ cạnh <code>Global.asax</code>, bấm đúp <code>Global.asax.cs</code> (số 1). <span class="kbd">Ctrl</span>+<span class="kbd">A</span>, dán đè.<figure class="shot sm"><img src="img/b/open-global.jpg" alt="Solution Explorer: Global.asax mở ra có Global.asax.cs" loading="lazy" width="332" height="400"><figcaption>Mở Global.asax.cs.</figcaption></figure><div data-code="glob"></div><figure class="shot"><img src="img/vs/global.jpg" alt="Global.asax.cs sau khi dán" loading="lazy" width="932" height="772"><figcaption>Lock() và UnLock() để 2 người vào cùng lúc không đếm sai.</figcaption></figure></li>
-      <li>Nhấn <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>: cột phải hiện con số. Đóng hẳn trình duyệt rồi chạy lại thì số lượt truy cập tăng lên.<figure class="shot"><img src="img/kq/vattu.jpg" alt="Trang web đề vật tư: cột phải hiện số lượt truy cập và tổng số sản phẩm" loading="lazy" width="800" height="261"><figcaption>Kết quả chạy thật đề vật tư: cột phải có số lượt truy cập và tổng số sản phẩm.</figcaption></figure></li>
+      <li><span class="mk k">Kéo thả</span>Mở <code><span data-n="master">Site1</span>.Master</code>, chế độ Source. Đặt con trỏ trong <code>&lt;div class="right"&gt;</code>, gõ chữ <code><span data-n="s5label">Tổng số lượng căn hộ</span>: </code>. Mở Toolbox, kéo <span class="ui">Label</span> thả ngay sau chữ đó. Trong khung Properties đổi <span class="ui">(ID)</span> thành <code>lblTong</code>, xóa chữ ở ô <span class="ui">Text</span>. Riêng Label hiện đúng chỗ đã được 0.5 điểm.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="master">Site1</span>.Master</span><span class="how">Label do kéo thả sinh ra, chỉ gõ chữ và đổi ID</span></span><button data-copy>Sao chép</button></div><pre><code><span class="vs">&lt;div class="right"&gt;</span>
+    <span data-n="s5label">Tổng số lượng căn hộ</span>:
+    <span class="vs">&lt;asp:Label ID="</span>lblTong<span class="vs">" runat="server"&gt;&lt;/asp:Label&gt;</span>
+<span class="vs">&lt;/div&gt;</span></code></pre></div></li>
+      <li><span class="mk c">Chép từ câu 3</span>Mở <code>.Master.cs</code>, trong Page_Load, ngay dưới dòng <code>DataBind();</code> gõ 2 dòng (dòng đầu chép từ dòng GetData ở trên rồi sửa câu SQL). Chữ DataTable bị gạch đỏ: Ctrl+. › <code>using System.Data;</code>.<div class="codebox"><div class="codehead"><span><span class="fn"><span data-n="master">Site1</span>.Master.cs</span><span class="how">Gõ ngay dưới dòng DataBind(); của câu 3</span></span><button data-copy>Sao chép</button></div><pre><code><span class="vs">        this.DataList1.DataBind();</span>
+        DataTable dt = kn.GetData("SELECT SUM(<span data-n="C.qty">SoLuong</span>) FROM <span data-n="C.t">CANHO</span>");
+        lblTong.Text = dt.Rows[0][0].ToString();</code></pre></div></li>
+      <li><span class="mk k">Bấm chuột</span><span class="kbd">Ctrl</span>+<span class="kbd">F5</span>: cột phải hiện con số.</li>
     </ol>
-    <div class="note info"><b>Ví dụ thầy giải</b>Đề ô tô: <code>kn.GetData("SELECT SUM(SoLuong) FROM OTO")</code> rồi gán <code>dt.Rows[0][0]</code> vào Label. Kết quả 11 vì cột SoLuong nhập 2 + 3 + 1 + 5. Hai, ba dòng là xong câu 5.</div>
+    <div class="cols" style="margin-top:4px">
+      <div class="note tip" style="margin:0"><b>Đề hỏi "tổng số lượng" → SUM</b>Cộng cột số lượng: <code>SELECT SUM(<span data-n="C.qty">SoLuong</span>) FROM <span data-n="C.t">CANHO</span></code>. Đề căn hộ và đề ô tô của thầy hỏi kiểu này. Nhập 3 + 2 + 4 + 1 + 1 thì ra 11.</div>
+      <div class="note info" style="margin:0"><b>Đề hỏi "tổng số …" (đếm dòng) → COUNT</b>Đếm có bao nhiêu căn hộ: <code>SELECT COUNT(*) FROM <span data-n="C.t">CANHO</span></code>. Đếm số tầng thì đổi thành bảng <code data-n="P.t">TANG</code>. Chỉ đổi đúng chữ SQL, 2 dòng code giữ nguyên.</div>
+    </div>
+    <div class="note warn s5visit"><b>Đề bắt đếm lượt truy cập</b>Dùng Application và Session trong <code>Global.asax.cs</code>: <code>Application_Start</code> đặt biến đếm = 0, <code>Session_Start</code> tăng 1. Page_Load của Master gán biến đếm vào một Label nữa.<div data-code="glob"></div></div>
+    <div class="note bad"><b>Số không hiện?</b>Chưa nhập dữ liệu cột số lượng thì SUM trả về rỗng. Hai dòng phải nằm <b>trước</b> dấu <code>}</code> của khối try và sau dòng <code>if (Page.IsPostBack) return;</code>.</div>
   </article>
 
   <article class="step" id="b6">

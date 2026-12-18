@@ -73,7 +73,7 @@ function s5items(c) {
   return c.s5.map(k => {
     if (k === 'visit') return { k, id: 'lblTruyCap', label: 'Số lượt truy cập' };
     const sql = k === 'count' ? `SELECT COUNT(*) FROM ${c.C.t}` : k === 'sum' ? `SELECT SUM(${qty || 'SoLuong'}) FROM ${c.C.t}` : `SELECT COUNT(*) FROM ${c.P.t}`;
-    return { k, id: 'lblThongKe', label: c.s5label, sql };
+    return { k, id: 'lblTong', label: c.s5label, sql };
   });
 }
 function infoExpr(c) {
@@ -236,7 +236,7 @@ ${hasVisit ? `            // Câu 5: hiện số lượt truy cập (được đ
 ${stat ? `
                 // Câu 5: ${stat.label.toLowerCase()}
                 DataTable dt = kn.GetData("${stat.sql}");
-                lblThongKe.Text = dt.Rows[0][0].ToString();
+                lblTong.Text = dt.Rows[0][0].ToString();
 ` : ''}            }
             catch (Exception ex)
             {
@@ -386,6 +386,6 @@ namespace ${ns}
 }` }];
 }
 
-const API = { DECKS, fresh, gen, genDetail, s5items, role, colName, infoExpr };
+const API = { DECKS, fresh, gen, genDetail, s5items, role, colName, infoExpr, sampleVal };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.GEN = API;
 })(this);

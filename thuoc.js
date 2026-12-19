@@ -27,14 +27,14 @@ const T={
 b0:{tab:'Project',t:'Bước 0',name:'Project và thư mục hình',
  chain:['Thư mục bài làm','New Project','Visual C# › Web','Empty + Web Forms','Thư mục img','Chụp hình từ đề','Add Existing Item'],
  steps:[
-  ['Tạo thư mục bài làm','k','Trước khi mở VS, tạo thư mục trên ổ đĩa đúng tên giám thị dặn, ví dụ D:\\⟨proj⟩.'],
-  ['Tạo project','k','File › New › Project… (Ctrl+Shift+N). Cột trái Visual C# › Web, chọn ASP.NET Web Application (.NET Framework).'],
-  ['Đặt tên, chọn nơi lưu','g','Ô Name gõ ⟨proj⟩. Bấm Browse… chọn thư mục vừa tạo, OK.'],
-  ['Chọn mẫu project','k','Bấm Empty, tích Web Forms. Không tích MVC, Web API. OK rồi đợi VS tạo xong.'],
-  ['Tạo thư mục hình','k','Chuột phải tên project › Add › New Folder, gõ img, Enter.'],
-  ['Lấy hình','k','Mở file đề, nhấn Win+Shift+S, kéo khung quanh hình sản phẩm ở câu 4. Không tải hình trên mạng.'],
-  ['Lưu hình','g','Ctrl+S, vào thư mục img của project, tên hinh1, kiểu PNG, Save.'],
-  ['Đưa hình vào project','k','Chọn img › Project › Add Existing Item…, chọn hinh1.png, Add. Mở img thấy hinh1.png là xong.']],
+  ['Tạo thư mục bài làm','k','Trước khi mở VS, tạo thư mục trên ổ đĩa đúng tên giám thị dặn, ví dụ D:\\⟨proj⟩.','folder'],
+  ['Tạo project','k','File › New › Project… (Ctrl+Shift+N). Cột trái Visual C# › Web, chọn ASP.NET Web Application (.NET Framework).','file-new new-project'],
+  ['Đặt tên, chọn nơi lưu','g','Ô Name gõ ⟨proj⟩. Bấm Browse… chọn thư mục vừa tạo, OK.','name-location select-folder'],
+  ['Chọn mẫu project','k','Bấm Empty, tích Web Forms. Không tích MVC, Web API. OK rồi đợi VS tạo xong.','empty-webforms'],
+  ['Tạo thư mục hình','k','Chuột phải tên project › Add › New Folder, gõ img, Enter.','new-folder'],
+  ['Lấy hình','k','Mở file đề, nhấn Win+Shift+S, kéo khung quanh hình sản phẩm ở câu 4. Không tải hình trên mạng.','snip-de snip'],
+  ['Lưu hình','g','Ctrl+S, vào thư mục img của project, tên hinh1, kiểu PNG, Save.','b/save-as'],
+  ['Đưa hình vào project','k','Chọn img › Project › Add Existing Item…, chọn hinh1.png, Add. Mở img thấy hinh1.png là xong.','project-menu-existing existing-pick img-done']],
  codes:[],
  note:'Bước này không có code. Chỉ cần thuộc thứ tự và 2 chỗ hay sai: chọn Visual C# (không phải Visual Basic) và tích Web Forms.',
  diff:[['Tên project','⟨proj⟩','Giám thị dặn: HọTên_MSV'],['Hình sản phẩm','hinh1.png','Chụp từ hình mẫu câu 4 trong đề']]},
@@ -42,15 +42,15 @@ b0:{tab:'Project',t:'Bước 0',name:'Project và thư mục hình',
 b1:{tab:'CSDL',t:'Câu 1',name:'CSDL 2 bảng, khóa ngoại, dữ liệu',
  chain:['Database1.mdf','Bảng cha','Sửa [Table]','Bảng con','Khóa ngoại: sửa 3 chữ','Refresh','Nhập cha trước','Nhập con sau'],
  steps:[
-  ['Tạo file CSDL','k','Chuột phải project › Add › New Item, gõ sql, chọn SQL Server Database, tên Database1.mdf, Add. Hỏi App_Data thì bấm Yes.'],
-  ['Mở Server Explorer','k','Bấm đúp Database1.mdf trong App_Data. Mở Database1.mdf, chuột phải Tables › Add New Table.'],
-  ['Gõ bảng cha','g','Đổi dòng Id thành ⟨P.k⟩ (giữ chìa khóa, kiểu int). Thêm cột ⟨P.n⟩ kiểu nvarchar(50).'],
-  ['Đặt tên bảng cha','g','Khung T-SQL sửa [Table] thành [⟨P.t⟩]. Bấm Update › Update Database.'],
-  ['Gõ bảng con','g','Add New Table, gõ các cột theo đề (cột cuối là ⟨P.k⟩ kiểu int), sửa [Table] thành [⟨C.t⟩].'],
-  ['Thêm khóa ngoại','g','Chuột phải Foreign Keys › Add New Foreign Key. Sửa 3 chữ trong dòng CONSTRAINT, Update › Update Database.'],
-  ['Kiểm tra','k','Bấm Refresh trên Server Explorer, mở Tables thấy đủ 2 bảng.'],
-  ['Nhập dữ liệu bảng cha','g','Chuột phải ⟨P.t⟩ › Show Table Data, gõ các dòng giống hình mẫu của đề.'],
-  ['Nhập dữ liệu bảng con','g','Show Table Data bảng ⟨C.t⟩. Cột hình gõ hinh1.png, cột ⟨P.k⟩ chỉ gõ mã đã có ở bảng cha.']],
+  ['Tạo file CSDL','k','Chuột phải project › Add › New Item, gõ sql, chọn SQL Server Database, tên Database1.mdf, Add. Hỏi App_Data thì bấm Yes.','add-new-item add-db'],
+  ['Mở Server Explorer','k','Bấm đúp Database1.mdf trong App_Data. Mở Database1.mdf, chuột phải Tables › Add New Table.','server-explorer-open add-new-table'],
+  ['Gõ bảng cha','g','Đổi dòng Id thành ⟨P.k⟩ (giữ chìa khóa, kiểu int). Thêm cột ⟨P.n⟩ kiểu nvarchar(50).','c1-tang'],
+  ['Đặt tên bảng cha','g','Khung T-SQL sửa [Table] thành [⟨P.t⟩]. Bấm Update › Update Database.','c1-update'],
+  ['Gõ bảng con','g','Add New Table, gõ các cột theo đề (cột cuối là ⟨P.k⟩ kiểu int), sửa [Table] thành [⟨C.t⟩].','c1-luoi c1-kieu'],
+  ['Thêm khóa ngoại','g','Chuột phải Foreign Keys › Add New Foreign Key. Sửa 3 chữ trong dòng CONSTRAINT, Update › Update Database.','c1-fk-menu c1-fk'],
+  ['Kiểm tra','k','Bấm Refresh trên Server Explorer, mở Tables thấy đủ 2 bảng.','se-refresh'],
+  ['Nhập dữ liệu bảng cha','g','Chuột phải ⟨P.t⟩ › Show Table Data, gõ các dòng giống hình mẫu của đề.','c1-show-data c1-nhap-cha'],
+  ['Nhập dữ liệu bảng con','g','Show Table Data bảng ⟨C.t⟩. Cột hình gõ hinh1.png, cột ⟨P.k⟩ chỉ gõ mã đã có ở bảng cha.','c1-nhap-con']],
  codes:[
   {file:'Dòng khóa ngoại (khung T-SQL)',how:'VS tạo sẵn cả dòng, bạn chỉ sửa 3 chữ trong ngoặc vuông',lines:[
    '«CONSTRAINT [FK_»⟨C.t⟩«_ToTable] FOREIGN KEY ([»⟦⟨P.k⟩⟧«]) REFERENCES [»⟦⟨P.t⟩⟧«]([»⟦⟨P.k⟩⟧«])»']},
@@ -61,11 +61,11 @@ b1:{tab:'CSDL',t:'Câu 1',name:'CSDL 2 bảng, khóa ngoại, dữ liệu',
 b2:{tab:'xuly',t:'Câu 2',name:'Lớp kết nối xuly',
  chain:['Add Class xuly','2 using','biến con','Mở','Đóng','Lấy','Chép chuỗi kết nối','Build'],
  steps:[
-  ['Thêm lớp','k','Chọn project › Project › Add Class… (Shift+Alt+C), tên xuly.cs, Add.'],
-  ['Thêm 2 using','g','using System.Data; và using System.Data.SqlClient; ở đầu file. Hoặc chữ nào bị gạch đỏ thì Ctrl+. chọn using.'],
-  ['Gõ biến và 3 hàm','g','SqlConnection con; rồi connect() (Mở), close_connect() (Đóng), GetData(q) (Lấy).'],
-  ['Chuỗi kết nối','c','Bấm Database1.mdf trong Server Explorer, Properties › Connection String: Ctrl+A, Ctrl+C, dán vào @"…". Đổi đường dẫn ổ đĩa thành |DataDirectory|\\Database1.mdf.'],
-  ['Build','k','Ctrl+Shift+B. Output báo 1 succeeded, 0 failed là đạt.']],
+  ['Thêm lớp','k','Chọn project › Project › Add Class… (Shift+Alt+C), tên xuly.cs, Add.','project-menu-class add-class'],
+  ['Thêm 2 using','g','using System.Data; và using System.Data.SqlClient; ở đầu file. Hoặc chữ nào bị gạch đỏ thì Ctrl+. chọn using.','c2-trong c2-xong1'],
+  ['Gõ biến và 3 hàm','g','SqlConnection con; rồi connect() (Mở), close_connect() (Đóng), GetData(q) (Lấy).','c2-xong1 c2-xong2'],
+  ['Chuỗi kết nối','c','Bấm Database1.mdf trong Server Explorer, Properties › Connection String: Ctrl+A, Ctrl+C, dán vào @"…". Đổi đường dẫn ổ đĩa thành |DataDirectory|\\Database1.mdf.','conn-string'],
+  ['Build','k','Ctrl+Shift+B. Output báo 1 succeeded, 0 failed là đạt.','build-ok']],
  codes:[{file:'xuly.cs',how:'Giống hệt mọi đề. Chữ mờ VS tạo khi Add Class',lines:[
   '§using System;','§using System.Collections.Generic;','§using System.Linq;','§using System.Web;',
   'using ⟦System.Data⟧;','using ⟦System.Data.SqlClient⟧;','',
@@ -88,15 +88,15 @@ b2:{tab:'xuly',t:'Câu 2',name:'Lớp kết nối xuly',
 b3:{tab:'MasterPage',t:'Câu 3',name:'MasterPage 3 cột',
  chain:['Master Page','style + 4 div','DataList','LinkButton','2 Eval','Bấm đúp LinkButton','Page_Load','Click 2 dòng'],
  steps:[
-  ['Thêm MasterPage','k','Add › New Item, gõ mast, chọn Web Forms Master Page, tên ⟨master⟩.Master, Add.'],
-  ['Gõ khung 3 cột','g','Khối style chen giữa </title> và ContentPlaceHolder head. Thay thẻ div có sẵn bằng 4 div, dời ContentPlaceHolder1 vào div mid.'],
-  ['Thả DataList','k','Bấm Design, Toolbox › Data › DataList, thả dưới tiêu đề cột trái.'],
-  ['Thả LinkButton','k','Mũi tên nhỏ của DataList › Edit Templates, kéo LinkButton vào ItemTemplate.'],
-  ['Gắn 2 Eval','g','Mũi tên của LinkButton › Edit DataBindings: Text = Eval("⟨P.n⟩"), CommandArgument = Eval("⟨P.k⟩"), Custom binding, OK.'],
-  ['Tạo hàm Click','k','Bấm đúp vào LinkButton (không phải DataList), VS tạo LinkButton1_Click. Quay lại bấm End Template Editing.'],
-  ['Gõ Page_Load','g','Dòng xuly kn ở trên hàm. Thân hàm: chặn PostBack, câu select, try gán DataSource rồi DataBind.'],
-  ['Gõ hàm Click','g','Lưu mã vào Context.Items["ma"], Server.Transfer sang ⟨page⟩.aspx.'],
-  ['Build','k','Ctrl+Shift+B, 0 failed. Làm xong câu 4 mới chạy thử.']],
+  ['Thêm MasterPage','k','Add › New Item, gõ mast, chọn Web Forms Master Page, tên ⟨master⟩.Master, Add.','add-master'],
+  ['Gõ khung 3 cột','g','Khối style chen giữa </title> và ContentPlaceHolder head. Thay thẻ div có sẵn bằng 4 div, dời ContentPlaceHolder1 vào div mid.','c3-trong c3-khung'],
+  ['Thả DataList','k','Bấm Design, Toolbox › Data › DataList, thả dưới tiêu đề cột trái.','c3-design c3-tasks'],
+  ['Thả LinkButton','k','Mũi tên nhỏ của DataList › Edit Templates, kéo LinkButton vào ItemTemplate.','c3-tasks c3-template'],
+  ['Gắn 2 Eval','g','Mũi tên của LinkButton › Edit DataBindings: Text = Eval("⟨P.n⟩"), CommandArgument = Eval("⟨P.k⟩"), Custom binding, OK.','c3-bind-text c3-bind-ma'],
+  ['Tạo hàm Click','k','Bấm đúp vào LinkButton (không phải DataList), VS tạo LinkButton1_Click. Quay lại bấm End Template Editing.','c3-master-xong c3-loi'],
+  ['Gõ Page_Load','g','Dòng xuly kn ở trên hàm. Thân hàm: chặn PostBack, câu select, try gán DataSource rồi DataBind.','c3-cs-trong c3-cs-xong'],
+  ['Gõ hàm Click','g','Lưu mã vào Context.Items["ma"], Server.Transfer sang ⟨page⟩.aspx.','c3-cs-xong'],
+  ['Build','k','Ctrl+Shift+B, 0 failed. Làm xong câu 4 mới chạy thử.','build-ok']],
  codes:[
   {file:'⟨master⟩.Master: khung 3 cột',how:'Gõ tay. Đề nào cũng y hệt, chỉ đổi dòng tiêu đề',lines:[
    '⟦<style>⟧','    .⟦container⟧ { ⟦display: flex;⟧ }','    .⟦left⟧  { ⟦width: 22%;⟧ }','    .⟦mid⟧   { ⟦width: 56%;⟧ }','    .⟦right⟧ { ⟦width: 22%;⟧ }','⟦</style>⟧','',
@@ -121,14 +121,14 @@ b3:{tab:'MasterPage',t:'Câu 3',name:'MasterPage 3 cột',
 b4:{tab:'Sản phẩm',t:'Câu 4',name:'Trang sản phẩm lọc theo mục',
  chain:['Web Form with Master','DataList','Image + Label','2 Eval','style, RepeatColumns, giá, nút','Chép Page_Load + if'],
  steps:[
-  ['Thêm trang','k','Add › New Item › Web Form with Master Page, tên ⟨page⟩.aspx, chọn ⟨master⟩.Master.'],
-  ['Thả DataList','k','Ở Source, Toolbox › Data › DataList thả vào giữa thẻ Content2.'],
-  ['Thả Image và Label','k','Design › Edit Templates: kéo Image, Enter, gõ chữ ⟨C.nameLabel⟩: , kéo Label cạnh chữ đó.'],
-  ['Gắn Eval cho hình','g','Edit DataBindings › ImageUrl: "~/img/" + Eval("⟨C.img⟩"). Properties: Width, Height 150px.'],
-  ['Gắn Eval cho tên','g','Label › Edit DataBindings › Text: Eval("⟨C.n⟩").'],
-  ['Gõ phần còn lại','g','Source: dòng style .gia màu đỏ, RepeatColumns="4", dòng giá, nút xem chi tiết.'],
-  ['Code trang','c','F7. Chép dòng xuly kn và Page_Load từ câu 3, đổi bảng thành ⟨C.t⟩, thêm câu if lọc theo mã.'],
-  ['Chạy thử','k','Chuột phải ⟨page⟩.aspx › Set As Start Page, Ctrl+F5, bấm thử từng mục bên trái.']],
+  ['Thêm trang','k','Add › New Item › Web Form with Master Page, tên ⟨page⟩.aspx, chọn ⟨master⟩.Master.','add-webform chon-master'],
+  ['Thả DataList','k','Ở Source, Toolbox › Data › DataList thả vào giữa thẻ Content2.','c4-trong c4-datalist'],
+  ['Thả Image và Label','k','Design › Edit Templates: kéo Image, Enter, gõ chữ ⟨C.nameLabel⟩: , kéo Label cạnh chữ đó.','c4-template c4-keo'],
+  ['Gắn Eval cho hình','g','Edit DataBindings › ImageUrl: "~/img/" + Eval("⟨C.img⟩"). Properties: Width, Height 150px.','c4-img-tasks c4-img-bind'],
+  ['Gắn Eval cho tên','g','Label › Edit DataBindings › Text: Eval("⟨C.n⟩").','c4-lbl-bind'],
+  ['Gõ phần còn lại','g','Source: dòng style .gia màu đỏ, RepeatColumns="4", dòng giá, nút xem chi tiết.','c4-xong c4-cols'],
+  ['Code trang','c','F7. Chép dòng xuly kn và Page_Load từ câu 3, đổi bảng thành ⟨C.t⟩, thêm câu if lọc theo mã.','c4-cs-trong c4-cs-xong'],
+  ['Chạy thử','k','Chuột phải ⟨page⟩.aspx › Set As Start Page, Ctrl+F5, bấm thử từng mục bên trái.','kq-tatca kq-tang1']],
  codes:[
   {file:'⟨page⟩.aspx',how:'Chữ mờ VS viết khi kéo thả, chữ trong ô phải gõ',lines:[
    '§<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">',
@@ -157,10 +157,10 @@ b4:{tab:'Sản phẩm',t:'Câu 4',name:'Trang sản phẩm lọc theo mục',
 b5:{tab:'Thống kê',t:'Câu 5',name:'Thống kê cột phải',
  chain:['Chữ ở div right','Label lblTong','GetData(SUM hoặc COUNT)','Rows[0][0]'],
  steps:[
-  ['Gõ chữ','g','Mở ⟨master⟩.Master, Source, trong div right gõ ⟨s5label⟩: '],
-  ['Thả Label','k','Toolbox kéo Label thả dưới chữ đó. Properties đổi (ID) thành lblTong, xóa chữ ở ô Text.'],
-  ['Gõ 2 dòng','g','Mở .Master.cs, ngay dưới dòng DataBind(); gõ dòng GetData với câu SQL thống kê và dòng gán lblTong.Text.'],
-  ['Chạy thử','k','Ctrl+F5, cột phải hiện con số, đúng bằng tổng tính tay từ dữ liệu đã nhập.']],
+  ['Gõ chữ','g','Mở ⟨master⟩.Master, Source, trong div right gõ ⟨s5label⟩: ','c5-label'],
+  ['Thả Label','k','Toolbox kéo Label thả dưới chữ đó. Properties đổi (ID) thành lblTong, xóa chữ ở ô Text.','c5-label'],
+  ['Gõ 2 dòng','g','Mở .Master.cs, ngay dưới dòng DataBind(); gõ dòng GetData với câu SQL thống kê và dòng gán lblTong.Text.','c5-cs'],
+  ['Chạy thử','k','Ctrl+F5, cột phải hiện con số, đúng bằng tổng tính tay từ dữ liệu đã nhập.','kq-tatca']],
  codes:[
   {file:'⟨master⟩.Master: cột phải',how:'Label do kéo thả sinh ra, chỉ gõ chữ và đổi ID',lines:[
    '§<div class="right">','    ⟨s5label⟩:','«    <asp:Label ID="»⟦lblTong⟧«" runat="server"></asp:Label>»','§</div>']},
@@ -172,6 +172,16 @@ b5:{tab:'Thống kê',t:'Câu 5',name:'Thống kê cột phải',
  diff:[['Chữ thống kê','⟨s5label⟩','Chữ ở cột phải hình mẫu'],['Câu SQL','⟨sql⟩','Đề hỏi tổng số lượng thì SUM, đếm thì COUNT(*)']]}
 };
 const ORDER=['b0','b1','b2','b3','b4','b5'];
+// ảnh minh họa của thao tác: lấy lại đúng ảnh (alt, kích thước) đã có trong Làm từng bước
+function shots(list,cue){
+  if(!list)return '';
+  const f=list.split(' ').map(n=>{
+    const src=`img/${n.includes('/')?n:'ch/'+n}.jpg`,ref=document.querySelector(`#v-tung-buoc img[src="${src}"]`);
+    const w=ref?ref.getAttribute('width'):'',h=ref?ref.getAttribute('height'):'';
+    return `<figure class="shot"><img src="${src}" alt="${esc(ref?ref.alt:cue)}" loading="lazy"${w?` width="${w}" height="${h}"`:''}></figure>`;
+  });
+  return `<div class="fc-img${f.length>1?' figs':''}">${f.join('')}</div>`;
+}
 const MK={k:['k','Bấm chuột'],g:['g','Gõ tay'],c:['c','Chép']};
 
 /* ---------- code ---------- */
@@ -227,7 +237,7 @@ function diffHTML(d){
   return `<div class="tbl scroll"><table class="stack th-diff"><thead><tr><th>Chỗ đổi</th><th>Đề đang chọn</th><th>Lấy ở đâu</th></tr></thead><tbody>${d.map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function cardsHTML(s){
-  return `<ol class="fl">${s.steps.map((x,i)=>`<li class="fc"><button class="fc-q" aria-expanded="false"><span class="n">${i+1}</span><b>${esc(x[0])}</b><span class="mk ${MK[x[1]][0]}">${MK[x[1]][1]}</span><i>Xem</i></button><div class="fc-a">${txt(x[2])}</div></li>`).join('')}</ol>`;
+  return `<ol class="fl">${s.steps.map((x,i)=>`<li class="fc"><button class="fc-q" aria-expanded="false"><span class="n">${i+1}</span><b>${esc(x[0])}</b><span class="mk ${MK[x[1]][0]}">${MK[x[1]][1]}</span><i>Xem</i></button><div class="fc-a">${txt(x[2])}${shots(x[3],x[0])}</div></li>`).join('')}</ol>`;
 }
 function partHTML(id){
   const s=T[id];
